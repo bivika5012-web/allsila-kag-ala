@@ -1085,4 +1085,108 @@ d.appendChild(b);
 });
 h.parentNode.insertBefore(d,h.nextSibling);
 })();
+</script><script>
+(function(){
+var DATA={
+'Đồ ăn':[['🍔 Burger ALA',50],['🍜 Phở ALA',40]],
+'Thời trang':[['👕 Áo ALA',120],['👟 Giày ALA',300]],
+'Điện tử':[['📱 Điện thoại ALA',2000],['💻 Laptop ALA',5000]],
+'Gia dụng':[['🏠 Máy lọc ALA',800],['🛋️ Sofa ALA',1500]],
+'Bất động sản':[['🏢 Căn hộ ALA',50000],['🏡 Nhà vườn ALA',80000],['🌍 Đất ALA',30000]],
+'Phương tiện':[['🚗 Ô tô ALA',20000],['🏍️ Xe máy ALA',3000],['🚲 Xe đạp ALA',500]],
+'Crypto':[['🪙 BTC',1],['🪙 ETH',1],['🪙 ALA Coin',1]],
+'Dịch vụ':[['🧹 Dọn nhà',100],['🔧 Sửa chữa',150]]
+};
+function findHead(txt){
+var hs=[].slice.call(document.querySelectorAll('h1,h2,h3,div,p'));
+return hs.filter(function(e){return e.children.length<3&&e.textContent.indexOf(txt)>-1&&e.textContent.length<30})[0];
+}
+function showCat(cat){
+var old=document.getElementById('alaCatPanel');if(old)old.remove();
+var d=document.createElement('div');d.id='alaCatPanel';
+d.style.cssText='background:#12122b;color:#fff;border:1px solid #f5c542;border-radius:16px;padding:16px;margin:12px';
+var html='<h3 style="margin:0 0 12px">'+cat+'</h3>';
+(DATA[cat]||[]).forEach(function(it){
+html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #333"><span>'+it[0]+'<br><b style="color:#f5c542">'+it[1]+' ALA</b></span><button data-buy="'+it[0]+'" data-price="'+it[1]+'" style="background:#f5c542;border:0;border-radius:10px;padding:10px 16px;font-weight:bold">Mua</button></div>';
+});
+d.innerHTML=html;
+var shelf=document.getElementById('alaShelf2');
+if(shelf)shelf.parentNode.insertBefore(d,shelf.nextSibling);else document.body.appendChild(d);
+[].slice.call(d.querySelectorAll('[data-buy]')).forEach(function(b){
+b.onclick=function(){
+if(typeof alaLog==='function'){alaLog('Mua hàng',-Number(b.dataset.price),b.dataset.buy);}
+alert('Đã mua '+b.dataset.buy+' giá '+b.dataset.price+' ALA');
+};
+});
+d.scrollIntoView({behavior:'smooth'});
+}
+function buildShelf(){
+if(document.getElementById('alaShelf2'))return;
+var h=findHead('Mua sắm');if(!h)return;
+var old=document.getElementById('alaShelf');if(old)old.remove();
+var d=document.createElement('div');d.id='alaShelf2';
+d.style.cssText='display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px';
+Object.keys(DATA).forEach(function(cat){
+var b=document.createElement('button');
+b.textContent=cat;
+b.style.cssText='background:#1b1b3a;color:#fff;border:1px solid #f5c542;border-radius:14px;padding:14px 18px;font-size:17px';
+b.onclick=function(){showCat(cat)};
+d.appendChild(b);
+});
+h.parentNode.insertBefore(d,h.nextSibling);
+}
+function buildSettings(){
+if(document.getElementById('alaContact'))return;
+var h=findHead('Cài đặt');if(!h)return;
+var d=document.createElement('div');d.id='alaContact';
+d.style.cssText='background:#12122b;color:#fff;border:1px solid #f5c542;border-radius:16px;padding:16px;margin:12px;text-align:left';
+d.innerHTML='<h3 style="margin:0 0 12px">📱 Số điện thoại & Email</h3>'
++'<input id="alaPhone" type="tel" placeholder="Số điện thoại" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #444;background:#0b0b1e;color:#fff;margin-bottom:10px">'
++'<input id="alaMail" type="email" placeholder="Email" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #444;background:#0b0b1e;color:#fff;margin-bottom:10px">'
++'<button id="alaOtpBtn" style="width:100%;background:#f5c542;border:0;border-radius:10px;padding:12px;font-weight:bold;margin-bottom:10px">Gửi mã OTP</button>'
++'<input id="alaOtp" inputmode="numeric" placeholder="Nhập mã OTP" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #444;background:#0b0b1e;color:#fff;margin-bottom:10px">'
++'<button id="alaVerifyBtn" style="width:100%;background:#2e7d32;color:#fff;border:0;border-radius:10px;padding:12px;font-weight:bold">Xác minh & Lưu</button>'
++'<p id="alaContactMsg" style="margin:10px 0 0;color:#f5c542"></p>';
+h.parentNode.insertBefore(d,h.nextSibling);
+var saved=JSON.parse(localStorage.getItem('alaContact')||'{}');
+if(saved.phone)document.getElementById('alaPhone').value=saved.phone;
+if(saved.mail)document.getElementById('alaMail').value=saved.mail;
+var code='';
+document.getElementById('alaOtpBtn').onclick=function(){
+var phone=document.getElementById('alaPhone').value.trim();
+var mail=document.getElementById('alaMail').value.trim();
+if(!phone&&!mail){alert('Nhập số điện thoại hoặc email trước');return;}
+code=String(Math.floor(100000+Math.random()*900000));
+sessionStorage.setItem('alaOtpCode',code);
+document.getElementById('alaContactMsg').textContent='Mã OTP của mày: '+code+' (bản thử, chưa gửi SMS thật)';
+};
+document.getElementById('alaVerifyBtn').onclick=function(){
+var input=document.getElementById('alaOtp').value.trim();
+if(!code)code=sessionStorage.getItem('alaOtpCode')||'';
+if(input!==code){alert('Mã OTP chưa đúng');return;}
+localStorage.setItem('alaContact',JSON.stringify({phone:document.getElementById('alaPhone').value.trim(),mail:document.getElementById('alaMail').value.trim(),verified:true}));
+document.getElementById('alaContactMsg').textContent='✅ Đã xác minh và lưu';
+};
+}
+function buildTranslate(){
+if(document.getElementById('alaLangBtn'))return;
+var b=document.createElement('button');b.id='alaLangBtn';b.textContent='🌐 EN';
+b.style.cssText='position:fixed;right:14px;bottom:90px;z-index:9999;background:#f5c542;border:0;border-radius:999px;padding:10px 14px;font-weight:bold';
+var en=false;
+var dict={'Mua sắm':'Shopping','Cài đặt':'Settings','Trang chủ':'Home','Ví':'Wallet','Sổ cái':'Ledger','Bất động sản':'Real Estate','Phương tiện':'Vehicles','Dịch vụ':'Services','Đồ ăn':'Food','Thời trang':'Fashion','Điện tử':'Electronics','Gia dụng':'Home Goods','Mua':'Buy'};
+b.onclick=function(){
+en=!en;b.textContent=en?'🌐 VI':'🌐 EN';
+var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+nodes.forEach(function(n){
+Object.keys(dict).forEach(function(k){
+if(en&&n.nodeValue.indexOf(k)>-1)n.nodeValue=n.nodeValue.split(k).join(dict[k]);
+if(!en&&n.nodeValue.indexOf(dict[k])>-1)n.nodeValue=n.nodeValue.split(dict[k]).join(k);
+});
+});
+};
+document.body.appendChild(b);
+}
+setInterval(function(){buildShelf();buildSettings();buildTranslate();},1000);
+})();
 </script>
