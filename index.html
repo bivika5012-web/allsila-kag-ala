@@ -543,4 +543,8 @@ document.querySelectorAll('.coin,.mineBtn').forEach(function(e){
 e.innerHTML=svg;e.style.background='#000';e.style.overflow='hidden';
 });
 })();
+</script><script>
+function loginGoogle(btn){run(btn,async()=>{
+try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}
+catch(e){show(errText(e))}})}
 </script>
