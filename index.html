@@ -675,4 +675,130 @@ alaCrypto=async function(){
   +'<p style="opacity:.6;font-size:12px">Tự cập nhật 30 giây · Bấm vào coin để đặt cảnh báo giá</p>';
  }catch(e){p.innerHTML='<p>Không tải được giá, kiểm tra mạng rồi bấm lại Crypto</p>'}
 };
+</script><script>
+let alaRates={};
+async function alaLoadRates(){
+ const ids=ALA_COINS.map(c=>c[0]).join(',');
+ const data=await(await fetch(
+ 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+ids)).json();
+ ALA_COINS.forEach(([id,sym])=>{
+  const c=data.find(x=>x.id===id);
+  const s=c.total_supply||c.max_supply||c.circulating_supply;
+  alaRates[sym]=ALA_SUPPLY/s;
+ });
+}
+function alaSwapBox(){
+ if(document.getElementById('alaSwap'))return;
+ const p=alaPanel();if(!p.innerHTML.includes('Crypto'))return;
+ const d=document.createElement('div');d.id='alaSwap';
+ d.innerHTML=`<h3>🔄 Swap token ⇄ ALA</h3>
+ <select id="swCoin">${ALA_COINS.map(c=>`<option>${c[1]}</option>`).join('')}</select>
+ <select id="swDir">
+ <option value="toALA">Token → ALA</option>
+ <option value="toToken">ALA → Token</option></select>
+ <input id="swAmt" type="number" placeholder="Số lượng" oninput="alaSwapCalc()">
+ <p id="swOut" style="opacity:.8">Nhập số lượng để xem tỉ lệ</p>
+ <button class="btn" onclick="alaDoSwap(this)">Swap ngay</button>
+ <p id="swHold" style="opacity:.7;font-size:13px"></p>`;
+ p.appendChild(d);
+ swCoin.onchange=alaSwapCalc;swDir.onchange=alaSwapCalc;
+ alaHoldings();
+}
+async function alaHoldings(){
+ const s=await db.collection('users').doc(auth.currentUser.uid).get();
+ const t=s.data()?.tokens||{};
+ const txt=Object.entries(t).filter(([,v])=>v>0)
+ .map(([k,v])=>k+': '+alaFmt(v)).join(' · ');
+ if(document.getElementById('swHold'))
+ swHold.textContent=txt?'Đang giữ: '+txt:'Chưa giữ token nào';
+}
+function alaSwapCalc(){
+ const rate=alaRates[swCoin.value],amt=+swAmt.value;
+ if(!rate||!amt){swOut.textContent='Nhập số lượng để xem tỉ lệ';return}
+ swOut.textContent=swDir.value==='toALA'
+ ? amt+' '+swCoin.value+' = '+alaFmt(amt*rate)+' ALA'
+ : amt+' ALA = '+alaFmt(amt/rate)+' '+swCoin.value;
+}
+async function alaDoSwap(btn){run(btn,async()=>{
+ const sym=swCoin.value,amt=+swAmt.value,rate=alaRates[sym];
+ if(!amt||amt<=0)throw new Error('Nhập số lượng');
+ const ref=db.collection('users').doc(auth.currentUser.uid);
+ await db.runTransaction(async tx=>{
+  const s=await tx.get(ref),d=s.data()||{};
+  const key=['alaBalance','balance','ala','coins'].find(k=>k in d)||'alaBalance';
+  const bal=d[key]||0,tokens=d.tokens||{};
+  if(swDir.value==='toToken'){
+   if(bal<amt)throw new Error('Không đủ ALA, đang có '+alaFmt(bal));
+   tokens[sym]=(tokens[sym]||0)+amt/rate;
+   tx.update(ref,{[key]:bal-amt,tokens});
+  }else{
+   if((tokens[sym]||0)<amt)throw new Error('Không đủ '+sym);
+   tokens[sym]-=amt;
+   tx.update(ref,{[key]:bal+amt*rate,tokens});
+  }
+ });
+ await db.collection('swaps').add({uid:auth.currentUser.uid,coin:sym,
+ dir:swDir.value,amount:amt,rate,createdAt:Date.now()});
+ show('Swap thành công');alaHoldings();
+})}
+const _alaCrypto=alaCrypto;
+alaCrypto=async function(){await _alaCrypto();await alaLoadRates();alaSwapBox()};
+</script><script>
+const ALA_NET={BTC:'Bitcoin',ETH:'Ethereum (ERC20)',BNB:'BNB Chain (BEP20)',
+SOL:'Solana',XRP:'XRP Ledger',XLM:'Stellar',ADA:'Cardano',SHIB:'Ethereum (ERC20)'};
+function alaAddrOk(sym,a){
+ if(['ETH','BNB','SHIB'].includes(sym))return /^0x[a-fA-F0-9]{40}$/.test(a);
+ if(sym==='BTC')return /^(bc1|[13])[a-zA-HJ-NP-Z0-9]{25,62}$/.test(a);
+ if(sym==='SOL')return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a);
+ if(sym==='XRP')return /^r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(a);
+ if(sym==='XLM')return /^G[A-Z2-7]{55}$/.test(a);
+ if(sym==='ADA')return /^addr1[a-z0-9]{50,}$/.test(a);
+ return a.length>10;
+}
+function alaAddrBox(){
+ if(document.getElementById('alaAddr'))return;
+ const sw=document.getElementById('alaSwap');if(!sw)return;
+ const d=document.createElement('div');d.id='alaAddr';
+ d.innerHTML=`<h3>📒 Sổ địa chỉ token</h3>
+ <select id="adCoin" onchange="adNet.textContent='Mạng: '+ALA_NET[this.value]">
+ ${ALA_COINS.map(c=>`<option>${c[1]}</option>`).join('')}</select>
+ <p id="adNet" style="opacity:.7">Mạng: Bitcoin</p>
+ <input id="adName" placeholder="Tên gợi nhớ (vd: Ví sàn của tôi)">
+ <input id="adVal" placeholder="Địa chỉ ví công khai">
+ <button class="btn" onclick="alaSaveAddr(this)">Lưu địa chỉ</button>
+ <div id="adList"></div>`;
+ sw.after(d);alaAddrList();
+}
+async function alaSaveAddr(btn){run(btn,async()=>{
+ const sym=adCoin.value,a=adVal.value.trim();
+ if(!alaAddrOk(sym,a))throw new Error('Địa chỉ '+sym+' không đúng định dạng');
+ const ref=db.collection('users').doc(auth.currentUser.uid);
+ const s=await ref.get(),book=s.data()?.addressBook||[];
+ book.push({coin:sym,network:ALA_NET[sym],
+ name:adName.value||sym,address:a,createdAt:Date.now()});
+ await ref.set({addressBook:book},{merge:true});
+ adVal.value='';adName.value='';
+ show('Đã lưu địa chỉ '+sym);alaAddrList();
+})}
+async function alaAddrList(){
+ const el=document.getElementById('adList');if(!el)return;
+ const s=await db.collection('users').doc(auth.currentUser.uid).get();
+ const book=s.data()?.addressBook||[];
+ el.innerHTML=book.length?book.map((b,i)=>`
+ <div style="padding:10px 0;border-bottom:1px solid #333">
+ <b>${b.coin}</b> · ${b.name}<br>
+ <span style="font-size:12px;word-break:break-all;opacity:.8">${b.address}</span><br>
+ <button class="btn" onclick="navigator.clipboard.writeText('${b.address}');show('Đã sao chép')">Sao chép</button>
+ <button class="btn" onclick="alaDelAddr(${i})">Xóa</button></div>`).join('')
+ :'<p style="opacity:.7">Chưa lưu địa chỉ nào</p>';
+}
+async function alaDelAddr(i){
+ const ref=db.collection('users').doc(auth.currentUser.uid);
+ const s=await ref.get(),book=s.data()?.addressBook||[];
+ book.splice(i,1);
+ await ref.set({addressBook:book},{merge:true});
+ show('Đã xóa');alaAddrList();
+}
+const _alaSwapBox=alaSwapBox;
+alaSwapBox=function(){_alaSwapBox();alaAddrBox()};
 </script>
