@@ -4,54 +4,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Allsila Kag - ALA</title>
-<link rel="icon" href="logo.png">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 *{box-sizing:border-box}
 body{font-family:sans-serif;background:#050816;color:#fff;margin:0;padding:0 0 84px}
-.top{background:#090e24;padding:16px;text-align:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #232a55}
-.logo{font-size:26px;font-weight:900}.logo span{color:#f5c542}
-.logoImg{width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px}
-.loginLogo{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px}
-.balanceTop{font-size:34px;font-weight:900;color:#f5c542;margin-top:6px}
+.top{background:#090e24;padding:14px;text-align:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #232a55}
+.menuBtn{position:absolute;left:12px;top:14px;width:46px;height:46px;border-radius:12px;background:#171e42;color:#f5c542;font-size:24px;margin:0;padding:0}
+.logo{font-size:24px;font-weight:900}.logo span{color:#f5c542}
+.coin{width:76px;height:76px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#f5c542;background:radial-gradient(circle at 35% 30%,#2b3570,#050816 70%);border:4px solid #f5c542;box-shadow:0 0 24px #4f6bff88}
+.coin.big{width:150px;height:150px;font-size:62px}
+.balanceTop{font-size:32px;font-weight:900;color:#f5c542}
 .wrap{max-width:440px;margin:auto;padding:18px}
-.card{background:#0b1026;padding:22px;border-radius:20px;margin:16px 0;border:1px solid #1e2650;box-shadow:0 8px 24px #0009}
-h1{text-align:center}.center{text-align:center}.gold{color:#f5c542}
+.card{background:#0b1026;padding:20px;border-radius:20px;margin:16px 0;border:1px solid #1e2650}
+h1,h2{text-align:center}.center{text-align:center}.gold{color:#f5c542}
 .small{font-size:13px;color:#aeb8e8;word-break:break-all}
-input,button{width:100%;padding:14px;margin:7px 0;border-radius:12px;border:0;font-size:16px}
-input{background:#050816;color:#fff;border:1px solid #232a55}
-button{background:#f5c542;color:#050816;font-weight:bold;cursor:pointer}
-button:active{transform:scale(.98)}button:disabled{opacity:.5}
+input,button,select{width:100%;padding:14px;margin:7px 0;border-radius:12px;border:0;font-size:16px}
+input,select{background:#050816;color:#fff;border:1px solid #232a55}
+button{background:#f5c542;color:#050816;font-weight:bold}
+button:disabled{opacity:.45}
 .google{background:#fff;color:#111}.dark{background:#171e42;color:#fff;border:1px solid #2b3570}
-.red{background:#2a1020;color:#ffb3c2}
+.red{background:#3a0d1c;color:#ffb3c2}
 .hidden{display:none!important}
 #msg,#homeMsg{text-align:center;min-height:22px;color:#9df0a5}
-.mineWrap{position:relative;width:250px;height:250px;margin:28px auto}
+.mineWrap{position:relative;width:250px;height:250px;margin:26px auto}
 .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f5c542 0deg,#171e42 0deg)}
-.mineBtn{position:absolute;inset:16px;width:auto;height:auto;border-radius:50%;margin:0;font-size:30px;font-weight:900;background:linear-gradient(rgba(5,8,22,.2),rgba(5,8,22,.68)),url('logo.png') center/cover;color:#f5c542;border:4px solid #f5c542;box-shadow:0 0 38px #4f6bff66;text-shadow:0 2px 8px #000}
-.rate{text-align:center;font-size:18px}
+.mineBtn{position:absolute;inset:16px;width:auto;height:auto;border-radius:50%;margin:0;font-size:28px;font-weight:900;background:radial-gradient(circle at 35% 30%,#26306b,#050816 72%);color:#f5c542;border:4px solid #f5c542;box-shadow:0 0 38px #4f6bff66}
 .count{text-align:center;font-size:30px;font-weight:900;color:#f5c542}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
-.menu div{background:#11183a;padding:16px 6px;border-radius:16px;font-size:14px;border:1px solid #232a55}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#03040d;display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px;z-index:9;border-top:1px solid #1e2650}
-.nav button{background:none;color:#aeb8e8;margin:0;padding:8px;font-size:14px}
+.drawer{position:fixed;inset:0;background:#000a;z-index:20}
+.panel{background:#090e24;width:84%;max-width:340px;height:100%;padding:20px;overflow:auto}
+.panel button{text-align:left;background:#11183a;color:#fff;border:1px solid #232a55}
+.check{display:flex;gap:12px;align-items:flex-start;background:#11183a;border:1px solid #232a55;border-radius:14px;padding:14px;margin:10px 0}
+.check b{font-size:20px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#03040d;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:10px;z-index:9;border-top:1px solid #1e2650}
+.nav button{background:none;color:#aeb8e8;margin:0;padding:8px;font-size:13px}
 .nav button.active{color:#f5c542}
-li{margin:9px 0;color:#eee}
+li{margin:9px 0}
 </style>
 </head>
 <body>
 
 <div class="top">
-<div class="logo"><img class="logoImg" src="logo.png" alt="ALA">Allsila <span>Kag ALA</span></div>
+<button class="menuBtn hidden" id="menuBtn" onclick="openMenu()">☰</button>
+<div class="logo"><div class="coin">A</div>Allsila <span>Kag ALA</span></div>
 <div class="balanceTop hidden" id="topBalance">0 ALA</div>
+</div>
+
+<div class="drawer hidden" id="drawer" onclick="if(event.target===this)closeMenu()">
+<div class="panel">
+<div class="coin">A</div>
+<h2>Allsila Kag ALA</h2>
+<p class="center small" id="menuUser"></p>
+<button onclick="go('Home')">🏠 Trang chủ đào</button>
+<button onclick="go('Wallet')">👛 Ví ALA</button>
+<button onclick="go('Whitelist')">✅ Danh sách trắng</button>
+<button onclick="go('Mainnet')">🚀 Mainnet Checklist</button>
+<button onclick="go('Settings')">⚙️ Cài đặt</button>
+<button onclick="go('Support')">🎧 Hỗ trợ CSKH</button>
+<button onclick="go('Profile')">👤 Hồ sơ</button>
+<button class="red" onclick="deleteAccount()">🗑️ Xóa tài khoản</button>
+<button class="dark" onclick="logout()">Đăng xuất</button>
+<button class="dark" onclick="closeMenu()">Đóng</button>
+</div>
 </div>
 
 <div class="wrap">
 <div class="card" id="loginBox">
-<img class="loginLogo" src="logo.png" alt="ALA">
+<div class="coin big">A</div>
 <h1>Chào mừng đến<br><span class="gold">ALA</span></h1>
 <button class="google" onclick="loginGoogle(this)">Đăng nhập bằng Google</button>
 <hr>
@@ -70,55 +90,78 @@ li{margin:9px 0;color:#eee}
 </div>
 
 <div id="homeBox" class="hidden">
+
 <section id="tabHome">
 <p id="userInfo" class="center"></p>
-<div class="mineWrap">
-<div class="ring" id="ring"></div>
-<button class="mineBtn" id="mineBtn" onclick="startMining()">⚡<br>ALA</button>
-</div>
-<p class="rate">Tốc độ đào: <b class="gold">0.42 ALA/giờ</b></p>
+<div class="mineWrap"><div class="ring" id="ring"></div>
+<button class="mineBtn" id="mineBtn" onclick="startMining()">⚡<br>ALA</button></div>
+<p class="center">Tốc độ đào: <b class="gold">0.42 ALA/giờ</b> · 10 ALA / 24 giờ</p>
 <p class="count" id="countdown">Sẵn sàng đào</p>
-<p class="center">Đang tích lũy: <b class="gold" id="pending">0.0000 ALA</b></p>
-<button onclick="claimMining(this)">Nhận ALA đã đào</button>
-<div class="row">
-<button class="dark" onclick="dailyCheckin(this)">🎁 Điểm danh +50</button>
+<p class="center">Phiên này: <b class="gold" id="pending">0.0000 ALA</b></p>
+<button id="claimBtn" onclick="claimMining(this)" disabled>Nhận ALA (đủ 24 giờ mới nhận)</button>
 <button class="dark" onclick="copyReferral()">👥 Mời bạn bè</button>
-</div>
-<div class="card"><div class="menu">
-<div>🛡️<br>KYC<br><span class="small">Sắp ra mắt</span></div>
-<div>💬<br>Cộng đồng<br><span class="small">Sắp ra mắt</span></div>
-<div>🛒<br>Chợ ALA<br><span class="small">Sắp ra mắt</span></div>
-</div></div>
 </section>
 
 <section id="tabWallet" class="hidden">
-<div class="card">
-<h2>Ví ALA</h2>
+<div class="card"><h2>Ví ALA</h2>
 <p class="center" style="font-size:36px"><b class="gold" id="walletBalance">0 ALA</b></p>
-<p class="small">Địa chỉ ví / mã của bạn:</p>
-<p class="small" id="myUid"></p>
-<button class="dark" onclick="copyReferral()">Copy địa chỉ ví</button>
-</div>
+<p class="small">Địa chỉ ví / mã của bạn:</p><p class="small" id="myUid"></p>
+<button class="dark" onclick="copyReferral()">Copy địa chỉ ví</button></div>
 <div class="card"><h3>Lịch sử</h3><ul id="history"><li>Chưa có giao dịch</li></ul></div>
 </section>
 
-<section id="tabProfile" class="hidden">
-<div class="card">
-<h2>Hồ sơ</h2>
-<p id="profileInfo"></p>
-<input id="displayName" placeholder="Tên hiển thị">
-<button onclick="saveName(this)">Lưu tên</button>
-<button class="red" onclick="logout()">Đăng xuất</button>
+<section id="tabWhitelist" class="hidden">
+<h2>✅ Danh sách trắng</h2>
+<div id="whitelistBox"></div>
+<p class="small center">Hoàn thành hết các mục để được vào danh sách trắng Mainnet.</p>
+</section>
+
+<section id="tabMainnet" class="hidden">
+<h2>🚀 Mainnet Checklist</h2>
+<div id="mainnetBox"></div>
+</section>
+
+<section id="tabSettings" class="hidden">
+<div class="card"><h2>⚙️ Cài đặt</h2>
+<label>Tên hiển thị</label><input id="displayName" placeholder="Tên hiển thị">
+<label>Ngôn ngữ</label>
+<select id="lang"><option>Tiếng Việt</option><option>English</option></select>
+<label>Thông báo nhắc đào</label>
+<select id="notify"><option value="on">Bật</option><option value="off">Tắt</option></select>
+<button onclick="saveSettings(this)">Lưu cài đặt</button>
+<button class="dark" onclick="forgotPass()">Đổi / đặt lại mật khẩu qua Email</button>
 </div>
 </section>
+
+<section id="tabSupport" class="hidden">
+<h2>🎧 Hỗ trợ CSKH</h2>
+<div class="card">
+<p><b>1. Hỗ trợ tài khoản</b><br><span class="small">Đăng nhập, OTP, quên mật khẩu</span></p>
+<p><b>2. Hỗ trợ đào ALA</b><br><span class="small">Phiên đào 24 giờ, nhận ALA</span></p>
+<p><b>3. Hỗ trợ Ví</b><br><span class="small">Số dư, lịch sử giao dịch</span></p>
+<p><b>4. Hỗ trợ KYC / Danh sách trắng</b><br><span class="small">Xác minh danh tính, Mainnet</span></p>
+<p><b>5. Báo lỗi / góp ý</b><br><span class="small">Gửi kèm ảnh chụp màn hình lỗi</span></p>
+<button onclick="supportMail()">✉️ Gửi yêu cầu hỗ trợ</button>
+<p class="small center">CSKH phản hồi trong 24-48 giờ làm việc.</p>
+</div>
+</section>
+
+<section id="tabProfile" class="hidden">
+<div class="card"><h2>👤 Hồ sơ</h2><p id="profileInfo"></p>
+<button class="dark" onclick="go('Settings')">⚙️ Cài đặt</button>
+<button class="red" onclick="deleteAccount()">🗑️ Xóa tài khoản</button>
+<button class="dark" onclick="logout()">Đăng xuất</button></div>
+</section>
+
 <p id="homeMsg"></p>
 </div>
 </div>
 
 <nav class="nav hidden" id="bottomNav">
-<button class="active" onclick="showTab('Home',this)">🏠<br>Trang chủ</button>
-<button onclick="showTab('Wallet',this)">👛<br>Ví</button>
-<button onclick="showTab('Profile',this)">👤<br>Hồ sơ</button>
+<button class="active" onclick="go('Home',this)">🏠<br>Trang chủ</button>
+<button onclick="go('Wallet',this)">👛<br>Ví</button>
+<button onclick="go('Mainnet',this)">🚀<br>Mainnet</button>
+<button onclick="openMenu()">☰<br>Tùy chọn</button>
 </nav>
 
 <script>
@@ -126,53 +169,89 @@ const firebaseConfig={apiKey:"AIzaSyCD9NNmcVFrCFDvFe029yVskHmzXqwGLO0",authDomai
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
 let currentUser=null,userData={},confirmResult=null;
-const RATE=10/24,SESSION=24*60*60*1000;
+const RATE=10/24,SESSION=24*60*60*1000,TABS=['Home','Wallet','Whitelist','Mainnet','Settings','Support','Profile'];
 function show(t,home){const e=$(home?'homeMsg':'msg');e.textContent=t;e.style.color=t.includes('Lỗi')?'#ffb3c2':'#9df0a5';}
-function errText(e){const m={'auth/invalid-email':'Lỗi: Email sai định dạng','auth/invalid-credential':'Lỗi: Sai thông tin đăng nhập','auth/email-already-in-use':'Lỗi: Email đã có tài khoản','auth/weak-password':'Lỗi: Mật khẩu ít nhất 6 ký tự','auth/invalid-phone-number':'Lỗi: Số điện thoại sai','auth/too-many-requests':'Lỗi: Thử quá nhiều, chờ vài phút'};return m[e.code]||('Lỗi: '+e.message);}
-async function run(btn,fn){if(btn)btn.disabled=true;try{await fn();}catch(e){show(errText(e),!!currentUser);}finally{if(btn)btn.disabled=false;}}
+function errText(e){const m={'auth/invalid-email':'Lỗi: Email sai định dạng','auth/invalid-credential':'Lỗi: Sai thông tin đăng nhập','auth/email-already-in-use':'Lỗi: Email đã có tài khoản','auth/weak-password':'Lỗi: Mật khẩu ít nhất 6 ký tự','auth/invalid-phone-number':'Lỗi: Số điện thoại sai','auth/too-many-requests':'Lỗi: Thử quá nhiều, chờ vài phút','auth/requires-recent-login':'Lỗi: Đăng xuất rồi đăng nhập lại rồi xóa'};return m[e.code]||('Lỗi: '+e.message);}
+async function run(btn,fn){if(btn)btn.disabled=true;try{await fn();}catch(e){show(errText(e),!!currentUser);}finally{if(btn)btn.disabled=false;render();}}
 function loginGoogle(btn){run(btn,()=>auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider()));}
 auth.getRedirectResult().catch(e=>show(errText(e)));
 function loginEmail(btn){run(btn,()=>auth.signInWithEmailAndPassword($('email').value.trim(),$('pass').value));}
 function registerEmail(btn){run(btn,()=>auth.createUserWithEmailAndPassword($('email').value.trim(),$('pass').value));}
-function forgotPass(){run(null,async()=>{await auth.sendPasswordResetEmail($('email').value.trim());show('Đã gửi email đặt lại mật khẩu');});}
+function forgotPass(){run(null,async()=>{const em=currentUser&&currentUser.email?currentUser.email:$('email').value.trim();await auth.sendPasswordResetEmail(em);show('Đã gửi email đặt lại mật khẩu',!!currentUser);});}
 function normalizePhone(p){p=p.replace(/[\s.-]/g,'');if(p.startsWith('0'))p='+84'+p.slice(1);if(!p.startsWith('+'))p='+'+p;return p;}
 function sendOTP(btn){run(btn,async()=>{if(!window.recaptchaVerifier)window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha',{size:'invisible'});confirmResult=await auth.signInWithPhoneNumber(normalizePhone($('phone').value),window.recaptchaVerifier);show('Đã gửi OTP');});}
 function verifyOTP(btn){run(btn,async()=>{if(!confirmResult){show('Lỗi: Gửi OTP trước');return;}await confirmResult.confirm($('otp').value.trim());});}
-function logout(){auth.signOut();}
-function showTab(name,btn){['Home','Wallet','Profile'].forEach(t=>$('tab'+t).classList.toggle('hidden',t!==name));document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
-async function addHistory(text,amount){try{await db.collection('users').doc(currentUser.uid).collection('history').add({text,amount,createdAt:firebase.firestore.FieldValue.serverTimestamp()});}catch(e){}}
-function miningInfo(){const start=userData.miningStartedAt||0,elapsed=Math.min(Date.now()-start,SESSION);return{active:start&&elapsed<SESSION,elapsed,pending:start?elapsed/3600000*RATE:0,left:SESSION-elapsed};}
+function logout(){closeMenu();auth.signOut();}
+function openMenu(){$('drawer').classList.remove('hidden');}
+function closeMenu(){$('drawer').classList.add('hidden');}
+function go(name,btn){TABS.forEach(t=>$('tab'+t).classList.toggle('hidden',t!==name));closeMenu();window.scrollTo(0,0);}
+function item(ok,title,desc){return '<div class="check"><b>'+(ok?'✅':'⬜')+'</b><div><b style="font-size:16px">'+title+'</b><br><span class="small">'+desc+'</span></div></div>';}
+function renderLists(){
+ if(!currentUser)return;
+ const hasEmail=!!currentUser.email,hasPhone=!!currentUser.phoneNumber,hasName=!!(userData.name||currentUser.displayName),mined=(userData.balance||0)>0;
+ $('whitelistBox').innerHTML=
+  item(true,'Đã tạo tài khoản','Tài khoản ALA đã hoạt động')+
+  item(hasEmail,'Xác minh Email',hasEmail?currentUser.email:'Chưa gắn Email')+
+  item(hasPhone,'Xác minh số điện thoại',hasPhone?currentUser.phoneNumber:'Chưa gắn số điện thoại')+
+  item(hasName,'Đặt tên hiển thị',hasName?'Đã có tên':'Vào Cài đặt để đặt tên')+
+  item(false,'KYC danh tính','Sắp ra mắt');
+ $('mainnetBox').innerHTML=
+  item(true,'1. Tạo tài khoản ALA','Đã xong')+
+  item(mined,'2. Đào và nhận ALA','Nhận ít nhất 1 phiên 24 giờ')+
+  item(hasEmail||hasPhone,'3. Xác minh liên hệ','Email hoặc số điện thoại')+
+  item(false,'4. KYC danh tính','Sắp ra mắt')+
+  item(false,'5. Tạo ví Mainnet','Sắp ra mắt')+
+  item(false,'6. Ký xác nhận chuyển ALA','Sắp ra mắt')+
+  item(false,'7. Vào danh sách trắng','Chờ duyệt sau KYC');
+}
+function miningInfo(){const start=userData.miningStartedAt||0,elapsed=start?Math.min(Date.now()-start,SESSION):0;return{active:!!start&&elapsed<SESSION,done:!!start&&elapsed>=SESSION,elapsed,pending:start?elapsed/3600000*RATE:0,left:SESSION-elapsed};}
 function render(){
- const bal=userData.balance||0;
+ if(!currentUser)return;
+ const bal=userData.balance||0,m=miningInfo();
  $('topBalance').textContent=bal.toFixed(4)+' ALA';
  $('walletBalance').textContent=bal.toFixed(4)+' ALA';
- const m=miningInfo();
  $('pending').textContent=m.pending.toFixed(4)+' ALA';
  $('ring').style.background='conic-gradient(#f5c542 '+(m.elapsed/SESSION*360)+'deg,#171e42 0deg)';
+ $('claimBtn').disabled=!m.done;
+ $('claimBtn').textContent=m.done?'🎉 Nhận 10 ALA':'Nhận ALA (đủ 24 giờ mới nhận)';
  if(m.active){const s=Math.floor(m.left/1000);$('countdown').textContent=String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('mineBtn').innerHTML='⚡<br>ĐANG ĐÀO';}
- else{$('countdown').textContent=userData.miningStartedAt?'Phiên đào đã xong':'Sẵn sàng đào';$('mineBtn').innerHTML='⚡<br>ALA';}
+ else if(m.done){$('countdown').textContent='Đã đủ 24 giờ';$('mineBtn').innerHTML='🎉<br>NHẬN ALA';}
+ else{$('countdown').textContent='Sẵn sàng đào';$('mineBtn').innerHTML='⚡<br>BẮT ĐẦU ĐÀO';}
+ renderLists();
 }
-setInterval(()=>{if(currentUser)render();},1000);
+setInterval(render,1000);
 async function startMining(){
- if(miningInfo().active){show('Đang đào rồi, chờ hết phiên nha',true);return;}
- if(userData.miningStartedAt&&miningInfo().pending>0){show('Nhận ALA phiên cũ trước đã',true);return;}
+ const m=miningInfo();
+ if(m.active){show('Đang đào, đủ 24 giờ mới nhận được',true);return;}
+ if(m.done){claimMining($('claimBtn'));return;}
  await db.collection('users').doc(currentUser.uid).update({miningStartedAt:Date.now()});
- show('Bắt đầu đào 24 giờ',true);
+ show('Bắt đầu phiên đào 24 giờ',true);
 }
 function claimMining(btn){run(btn,async()=>{
- const m=miningInfo();if(m.pending<0.0001){show('Chưa có ALA để nhận',true);return;}
- const amount=Number(m.pending.toFixed(4));
- await db.collection('users').doc(currentUser.uid).update({balance:firebase.firestore.FieldValue.increment(amount),miningStartedAt:0});
- await addHistory('Đào ALA',amount);show('Đã nhận '+amount+' ALA',true);
-});}
-function dailyCheckin(btn){run(btn,async()=>{
- const today=new Date().toISOString().slice(0,10);
- if(userData.lastCheckin===today){show('Hôm nay điểm danh rồi',true);return;}
- await db.collection('users').doc(currentUser.uid).update({balance:firebase.firestore.FieldValue.increment(50),lastCheckin:today});
- await addHistory('Điểm danh',50);show('+50 ALA',true);
+ if(!miningInfo().done){show('Chưa đủ 24 giờ, chưa nhận được',true);return;}
+ await db.collection('users').doc(currentUser.uid).update({balance:firebase.firestore.FieldValue.increment(10),miningStartedAt:0});
+ try{await db.collection('users').doc(currentUser.uid).collection('history').add({text:'Đào 24 giờ',amount:10,createdAt:firebase.firestore.FieldValue.serverTimestamp()});}catch(e){}
+ show('Đã nhận 10 ALA, bấm đào phiên mới',true);
 });}
 async function copyReferral(){const text='Tham gia Allsila Kag ALA: https://bivika5012-web.github.io/allsila-kag-ala/ Mã: '+currentUser.uid;try{await navigator.clipboard.writeText(text);show('Đã copy',true);}catch(e){prompt('Copy:',text);}}
-function saveName(btn){run(btn,async()=>{const name=$('displayName').value.trim();if(!name)return;await currentUser.updateProfile({displayName:name});await db.collection('users').doc(currentUser.uid).update({name});$('userInfo').textContent='Xin chào '+name;show('Đã lưu tên',true);});}
+function saveSettings(btn){run(btn,async()=>{
+ const name=$('displayName').value.trim();
+ if(name)await currentUser.updateProfile({displayName:name});
+ await db.collection('users').doc(currentUser.uid).update({name:name||userData.name||'',lang:$('lang').value,notify:$('notify').value});
+ $('userInfo').textContent='Xin chào '+(name||currentUser.email||currentUser.phoneNumber);
+ show('Đã lưu cài đặt',true);
+});}
+function supportMail(){location.href='mailto:?subject='+encodeURIComponent('Hỗ trợ ALA - '+(currentUser?currentUser.uid:''))+'&body='+encodeURIComponent('Mô tả vấn đề của bạn: ');}
+async function deleteAccount(){
+ closeMenu();
+ if(!confirm('Xóa vĩnh viễn tài khoản và toàn bộ ALA? Không khôi phục được.'))return;
+ if(prompt('Gõ chữ XOA để xác nhận')!=='XOA')return;
+ try{
+  await db.collection('users').doc(currentUser.uid).delete();
+  await currentUser.delete();
+  alert('Đã xóa tài khoản');
+ }catch(e){show(errText(e),true);}
+}
 async function loadUser(user){
  const ref=db.collection('users').doc(user.uid),snap=await ref.get();
  if(!snap.exists)await ref.set({balance:0,email:user.email||'',phone:user.phoneNumber||'',name:user.displayName||'',miningStartedAt:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
@@ -185,9 +264,11 @@ auth.onAuthStateChanged(async user=>{
  $('homeBox').classList.toggle('hidden',!user);
  $('bottomNav').classList.toggle('hidden',!user);
  $('topBalance').classList.toggle('hidden',!user);
+ $('menuBtn').classList.toggle('hidden',!user);
  if(user){
   const name=user.displayName||user.email||user.phoneNumber;
   $('userInfo').textContent='Xin chào '+name;
+  $('menuUser').textContent=name;
   $('profileInfo').textContent=name;
   $('myUid').textContent=user.uid;
   $('displayName').value=user.displayName||'';
