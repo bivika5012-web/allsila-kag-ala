@@ -644,4 +644,35 @@ alaPickCat=function(name){
  alaTimer=setInterval(alaCrypto,30000)}
  else alaCatList(name);
 };
+</script><script>
+const ALA_SUPPLY=1000000000;
+function alaFmt(n){
+ if(n>=1)return n.toLocaleString(undefined,{maximumFractionDigits:2});
+ if(n>=0.0001)return n.toFixed(6).replace(/0+$/,'').replace(/\.$/,'');
+ return n.toExponential(2);
+}
+alaCrypto=async function(){
+ const p=alaPanel();
+ p.innerHTML='<p>📊 Đang tải giá trực tiếp...</p>';
+ try{
+  const ids=ALA_COINS.map(c=>c[0]).join(',');
+  const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+ids);
+  const data=await r.json();
+  p.innerHTML='<h3>📊 Crypto trực tiếp</h3>'
+  +'<p style="opacity:.7;font-size:12px">1 ALA = 1 ALA · 10 ALA = 1 Pi · Tổng cung ALA: 1 tỷ</p>'
+  +ALA_COINS.map(([id,sym])=>{
+   const c=data.find(x=>x.id===id);if(!c)return'';
+   const ch=c.price_change_percentage_24h||0;
+   const supply=c.total_supply||c.max_supply||c.circulating_supply;
+   const ala=supply?ALA_SUPPLY/supply:0;
+   return `<div style="padding:10px 0;border-bottom:1px solid #333"
+   onclick="alaCoinSet('${sym}',${c.current_price})">
+   <div style="display:flex;justify-content:space-between">
+   <b>${sym}</b><span>$${c.current_price.toLocaleString()}</span>
+   <span style="color:${ch>=0?'#0f0':'#f44'}">${ch>=0?'▲':'▼'} ${ch.toFixed(2)}%</span></div>
+   <div style="opacity:.8;font-size:13px">1 ${sym} = ${alaFmt(ala)} ALA
+   <span style="opacity:.6">(tổng cung ${Math.round(supply).toLocaleString()})</span></div></div>`}).join('')
+  +'<p style="opacity:.6;font-size:12px">Tự cập nhật 30 giây · Bấm vào coin để đặt cảnh báo giá</p>';
+ }catch(e){p.innerHTML='<p>Không tải được giá, kiểm tra mạng rồi bấm lại Crypto</p>'}
+};
 </script>
