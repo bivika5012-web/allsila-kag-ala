@@ -1189,4 +1189,117 @@ document.body.appendChild(b);
 }
 setInterval(function(){buildShelf();buildSettings();buildTranslate();},1000);
 })();
+</script><script>
+(function(){
+var CATS=['Đồ ăn','Thời trang','Điện tử','Gia dụng','Bất động sản','Phương tiện','Crypto','Dịch vụ'];
+function clean(){
+['alaShelf','alaShelf2','alaCatPanel','alaLangBtn'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});
+}
+function findHead(txt){
+var hs=[].slice.call(document.querySelectorAll('h1,h2,h3,div,p'));
+return hs.filter(function(e){return e.children.length<3&&e.textContent.indexOf(txt)>-1&&e.textContent.length<30})[0];
+}
+function listings(){try{return JSON.parse(localStorage.getItem('alaListings')||'[]')}catch(e){return[]}}
+function saveListings(x){localStorage.setItem('alaListings',JSON.stringify(x))}
+var curCat='Tất cả';
+function renderMarket(){
+var box=document.getElementById('alaMarketList');if(!box)return;
+var items=listings().filter(function(i){return curCat==='Tất cả'||i.cat===curCat});
+if(!items.length){box.innerHTML='<p style="color:#aaa;text-align:center;padding:20px">Chưa có sạp nào đăng bán ở mục này.<br>Bấm <b style="color:#f5c542">Thuê sạp / Đăng bán</b> để mở sạp đầu tiên.</p>';return;}
+box.innerHTML=items.map(function(i,idx){
+return '<div style="background:#171737;border:1px solid #333;border-radius:14px;padding:14px;margin:10px 0;text-align:left">'
++(i.img?'<img src="'+i.img+'" style="width:100%;border-radius:10px;margin-bottom:10px">':'')
++'<b style="font-size:18px">'+i.name+'</b><br><span style="color:#aaa">'+i.cat+' · Sạp: '+i.seller+'</span>'
++'<p style="color:#ddd">'+(i.desc||'')+'</p>'
++'<b style="color:#f5c542;font-size:20px">'+Number(i.price).toLocaleString('vi-VN')+' ALA</b>'
++'<button data-contact="'+idx+'" style="display:block;width:100%;margin-top:10px;background:#f5c542;border:0;border-radius:10px;padding:12px;font-weight:bold">Liên hệ người bán</button></div>';
+}).join('');
+[].slice.call(box.querySelectorAll('[data-contact]')).forEach(function(b){
+b.onclick=function(){var i=items[Number(b.dataset.contact)];alert('Sạp '+i.seller+'\nLiên hệ: '+(i.contact||'Chưa để liên hệ'));};
+});
+}
+function buildMarket(){
+clean();
+if(document.getElementById('alaMarket'))return;
+var h=findHead('Mua sắm');if(!h)return;
+var d=document.createElement('div');d.id='alaMarket';
+d.style.cssText='padding:12px;color:#fff';
+d.innerHTML='<div id="alaCatRow" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div>'
++'<button id="alaRentBtn" style="display:block;width:100%;margin:14px 0;background:#2e7d32;color:#fff;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:bold">🏪 Thuê sạp / Đăng bán</button>'
++'<div id="alaSellForm" style="display:none;background:#12122b;border:1px solid #f5c542;border-radius:16px;padding:16px;text-align:left"></div>'
++'<div id="alaCryptoBox"></div><div id="alaMarketList"></div>';
+h.parentNode.insertBefore(d,h.nextSibling);
+var row=document.getElementById('alaCatRow');
+['Tất cả'].concat(CATS).forEach(function(cat){
+var b=document.createElement('button');b.textContent=cat;
+b.style.cssText='width:auto;background:#1b1b3a;color:#fff;border:1px solid #f5c542;border-radius:999px;padding:10px 14px;font-size:15px';
+b.onclick=function(){curCat=cat;renderMarket();if(cat==='Crypto')loadCrypto();};
+row.appendChild(b);
+});
+document.getElementById('alaRentBtn').onclick=function(){
+var f=document.getElementById('alaSellForm');
+f.style.display=f.style.display==='none'?'block':'none';
+f.innerHTML='<h3 style="margin-top:0">Mở sạp đăng bán</h3>'
++'<input id="sfSeller" placeholder="Tên sạp / người bán" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border-radius:10px">'
++'<input id="sfName" placeholder="Tên hàng hoá" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border-radius:10px">'
++'<select id="sfCat" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border-radius:10px">'+CATS.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select>'
++'<input id="sfPrice" type="number" placeholder="Giá ALA do người bán định" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border-radius:10px">'
++'<input id="sfContact" placeholder="SĐT / liên hệ người bán" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border-radius:10px">'
++'<input id="sfImg" placeholder="Link ảnh hàng (nếu có)" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border-radius:10px">'
++'<textarea id="sfDesc" placeholder="Mô tả hàng hoá" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border-radius:10px"></textarea>'
++'<button id="sfSubmit" style="width:100%;background:#f5c542;border:0;border-radius:10px;padding:13px;font-weight:bold">Đăng lên sạp</button>';
+document.getElementById('sfSubmit').onclick=function(){
+var item={seller:document.getElementById('sfSeller').value.trim(),name:document.getElementById('sfName').value.trim(),cat:document.getElementById('sfCat').value,price:Number(document.getElementById('sfPrice').value),contact:document.getElementById('sfContact').value.trim(),img:document.getElementById('sfImg').value.trim(),desc:document.getElementById('sfDesc').value.trim(),time:Date.now()};
+if(!item.seller||!item.name||!item.price){alert('Nhập tên sạp, tên hàng và giá');return;}
+var all=listings();all.unshift(item);saveListings(all);
+f.style.display='none';curCat=item.cat;renderMarket();
+alert('Đã đăng lên sạp '+item.seller);
+};
+};
+renderMarket();
+}
+function fmt(n){return n==null?'—':Number(n).toLocaleString('en-US',{maximumFractionDigits:2})}
+function loadCrypto(){
+var box=document.getElementById('alaCryptoBox');if(!box)return;
+box.innerHTML='<p style="color:#aaa">Đang tải số liệu crypto thật...</p>';
+fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,binancecoin,solana,ripple&sparkline=true&price_change_percentage=24h')
+.then(function(r){return r.json()})
+.then(function(data){
+box.innerHTML='<h3 style="text-align:left">🪙 Crypto thị trường thật</h3>'+data.map(function(c){
+return '<div style="background:#12122b;border:1px solid #333;border-radius:14px;padding:14px;margin:10px 0;text-align:left">'
++'<b>'+c.name+' ('+c.symbol.toUpperCase()+')</b> <span style="float:right;color:'+(c.price_change_percentage_24h>=0?'#4caf50':'#f44336')+'">'+fmt(c.price_change_percentage_24h)+'% 24h</span><br>'
++'<span style="color:#f5c542;font-size:20px;font-weight:bold">$'+fmt(c.current_price)+'</span><br>'
++'<span style="color:#aaa">Vốn hoá: $'+fmt(c.market_cap)+'<br>Khối lượng 24h: $'+fmt(c.total_volume)+'<br>Lưu hành: '+fmt(c.circulating_supply)+'<br>Tổng cung: '+fmt(c.total_supply)+'<br>Tối đa: '+fmt(c.max_supply)+'</span>'
++'<canvas data-spark="'+c.id+'" width="320" height="70" style="width:100%;margin-top:10px"></canvas></div>';
+}).join('');
+data.forEach(function(c){
+var cv=box.querySelector('[data-spark="'+c.id+'"]');if(!cv||!c.sparkline_in_7d)return;
+var p=c.sparkline_in_7d.price,ctx=cv.getContext('2d');
+var min=Math.min.apply(null,p),max=Math.max.apply(null,p);
+ctx.strokeStyle='#f5c542';ctx.lineWidth=2;ctx.beginPath();
+p.forEach(function(v,i){var x=i/(p.length-1)*cv.width;var y=cv.height-((v-min)/(max-min||1))*(cv.height-8)-4;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+ctx.stroke();
+});
+})
+.catch(function(){box.innerHTML='<p style="color:#f44336">Không tải được số liệu, kiểm tra mạng rồi bấm lại Crypto.</p>';});
+}
+function buildLang(){
+if(document.getElementById('alaLangBtn2'))return;
+var b=document.createElement('button');b.id='alaLangBtn2';b.textContent='EN';
+b.style.cssText='position:fixed;right:14px;bottom:96px;z-index:9999;width:auto;background:#f5c542;border:0;border-radius:999px;padding:8px 14px;font-weight:bold;font-size:14px';
+var en=false;
+var dict={'Mua sắm':'Shopping','Cài đặt':'Settings','Trang chủ':'Home','Ví':'Wallet','Tùy chọn':'Options','Bất động sản':'Real Estate','Phương tiện':'Vehicles','Dịch vụ':'Services','Đồ ăn':'Food','Thời trang':'Fashion','Điện tử':'Electronics','Gia dụng':'Home Goods','Thuê sạp / Đăng bán':'Rent a stall / Sell'};
+b.onclick=function(){
+en=!en;b.textContent=en?'VI':'EN';
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
+while(w.nextNode())nodes.push(w.currentNode);
+nodes.forEach(function(n){Object.keys(dict).forEach(function(k){
+if(en&&n.nodeValue.indexOf(k)>-1)n.nodeValue=n.nodeValue.split(k).join(dict[k]);
+if(!en&&n.nodeValue.indexOf(dict[k])>-1)n.nodeValue=n.nodeValue.split(dict[k]).join(k);
+});});
+};
+document.body.appendChild(b);
+}
+setInterval(function(){buildMarket();buildLang();},1000);
+})();
 </script>
