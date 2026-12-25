@@ -801,4 +801,108 @@ async function alaDelAddr(i){
 }
 const _alaSwapBox=alaSwapBox;
 alaSwapBox=function(){_alaSwapBox();alaAddrBox()};
+</script><script>
+async function alaLog(type,amountALA,detail){
+ const ref=await db.collection('ledger').add({
+ uid:auth.currentUser.uid,type,amountALA,
+ amountPi:amountALA/10,detail:detail||'',createdAt:Date.now()});
+ return ref.id;
+}
+function alaFloatBtn(id,text,bottom,bg,fn){
+ if(document.getElementById(id))return;
+ const b=document.createElement('button');
+ b.id=id;b.textContent=text;
+ b.style.cssText='position:fixed;right:14px;bottom:'+bottom+'px;z-index:999;'
+ +'padding:10px 14px;border-radius:24px;border:none;background:'+bg+';color:#fff';
+ b.onclick=fn;document.body.appendChild(b);
+}
+function alaBtns(){
+ alaFloatBtn('alaLedBtn','📒 Sổ cái',84,'#7b2ff7',alaLedgerOpen);
+ alaFloatBtn('alaWPBtn','📜 Sách trắng',134,'#222',alaWPOpen);
+}
+async function alaLedgerOpen(){
+ let o=document.getElementById('alaLed');
+ if(o){o.remove();return}
+ o=document.createElement('div');o.id='alaLed';
+ o.style.cssText='position:fixed;inset:0;z-index:1000;background:#111;'
+ +'color:#fff;overflow:auto;padding:18px';
+ o.innerHTML='<h3>📒 Sổ cái ALA & Pi</h3><p>Đang tải...</p>';
+ document.body.appendChild(o);
+ const uid=auth.currentUser.uid,rows=[];
+ const led=await db.collection('ledger').where('uid','==',uid)
+ .orderBy('createdAt','desc').limit(100).get();
+ led.forEach(d=>rows.push({id:d.id,...d.data()}));
+ const sw=await db.collection('swaps').where('uid','==',uid)
+ .orderBy('createdAt','desc').limit(100).get();
+ sw.forEach(d=>{const s=d.data();
+  const ala=s.dir==='toALA'?s.amount*s.rate:s.amount;
+  rows.push({id:d.id,type:'Swap '+s.coin,amountALA:ala,
+  amountPi:ala/10,detail:s.dir,createdAt:s.createdAt})});
+ rows.sort((a,b)=>b.createdAt-a.createdAt);
+ o.innerHTML='<h3>📒 Sổ cái ALA & Pi</h3>'
+ +'<p style="opacity:.7">Tổng giao dịch: '+rows.length+' · 10 ALA = 1 Pi</p>'
+ +(rows.length?rows.map(r=>`
+ <div style="padding:10px 0;border-bottom:1px solid #333">
+ <b>${r.type}</b> · ${alaFmt(Math.abs(r.amountALA))} ALA
+ <span style="opacity:.7">(${alaFmt(Math.abs(r.amountPi))} Pi)</span><br>
+ <span style="font-size:12px;opacity:.6">${r.detail||''}
+ ${new Date(r.createdAt).toLocaleString('vi-VN')}<br>Mã: ${r.id}</span></div>`).join('')
+ :'<p>Chưa có giao dịch nào</p>')
+ +'<button class="btn" onclick="document.getElementById(\'alaLed\').remove()">Đóng</button>';
+}
+function alaWPOpen(){
+ let o=document.getElementById('alaWP');
+ if(o){o.remove();return}
+ const miles=[[0,'100%'],[10000,'50%'],[100000,'25%'],
+ [1000000,'12,5%'],[10000000,'6,25%'],[100000000,'3,125%']];
+ o=document.createElement('div');o.id='alaWP';
+ o.style.cssText='position:fixed;inset:0;z-index:1000;background:#111;'
+ +'color:#fff;overflow:auto;padding:18px;line-height:1.6';
+ o.innerHTML=`<h2>📜 Sách trắng ALA</h2>
+ <h3>Giá trị</h3>
+ <p>1 ALA = 1 ALA · 1 Pi = 1 Pi · 10 ALA = 1 Pi.
+ Giá trị do cộng đồng quyết định, không dựa vào fiat,
+ không cá nhân hay tổ chức nào định giá.</p>
+ <h3>Nguyên tắc sáng lập</h3>
+ <p>Người sáng lập chỉ khai thác phiên đầu rồi tạm ngưng,
+ chờ có cộng đồng mới khai thác chung để công bằng.
+ Dự án không nhận tiền quảng cáo.</p>
+ <h3>Chuyển đổi token, không chuyển đổi fiat</h3>
+ <p>ALA được chuyển đổi qua lại với các token khác,
+ nhưng không dùng fiat mua ALA và không chuyển ALA ra fiat, vì:</p>
+ <p>1. Dự án không có thanh khoản fiat, và chủ đích thay đổi
+ thói quen phụ thuộc fiat. Muốn có ALA chỉ có hai đường:
+ khai thác, hoặc trao đổi hàng hóa, dịch vụ, token với cộng đồng.</p>
+ <p>2. Ngăn dùng fiat thao túng giá, đầu cơ, rửa tiền,
+ bán tháo gây biến động thị trường.</p>
+ <h3>Tổng cung và khai thác</h3>
+ <p>Tổng cung cố định 1 tỷ ALA, không in thêm.
+ Tốc độ khai thác giảm dần theo mốc người dùng,
+ đồng bộ cơ chế khan hiếm với Pi.</p>
+ <h3>Phí giao dịch</h3>
+ <p>Phí mỗi giao dịch là 0,00001 ALA, giảm theo cùng tỉ lệ
+ khi tốc độ khai thác giảm.</p>
+ <h3>Mốc giảm khai thác và phí</h3>`
+ +miles.map(([users,rate],i)=>{
+  const fee=(0.00001/Math.pow(2,i)).toFixed(8).replace(/0+$/,'');
+  return `<div style="display:flex;justify-content:space-between;
+  padding:8px 0;border-bottom:1px solid #333">
+  <span>${users.toLocaleString()} người dùng</span>
+  <span>Đào ${rate}</span><span>Phí ${fee} ALA</span></div>`}).join('')
+ +`<p style="opacity:.7">Đủ mốc là tự giảm một nửa, không ai can thiệp được.</p>
+ <h3>Sổ cái</h3>
+ <p>Mọi giao dịch đều được liệt kê vào sổ cái ALA và Pi,
+ công khai tra cứu theo mã giao dịch.</p>
+ <button class="btn" onclick="document.getElementById('alaWP').remove()">Đóng</button>`;
+ document.body.appendChild(o);
+}
+const _alaDoSwap=alaDoSwap;
+alaDoSwap=async function(btn){
+ await _alaDoSwap(btn);
+ const sym=swCoin.value,amt=+swAmt.value,rate=alaRates[sym];
+ const ala=swDir.value==='toALA'?amt*rate:amt;
+ await alaLog('Swap '+sym,ala,swDir.value+' '+amt+' '+sym);
+};
+new MutationObserver(alaBtns).observe(document.body,{childList:true,subtree:true});
+alaBtns();
 </script>
