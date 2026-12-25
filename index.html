@@ -924,4 +924,143 @@ function alaMenuFix(){
 }
 new MutationObserver(alaMenuFix).observe(document.body,{childList:true,subtree:true});
 alaMenuFix();
+</script><script>
+const ALA_TAX={VN:{name:'Việt Nam',rate:.10},US:{name:'Hoa Kỳ',rate:.025},
+EU:{name:'Liên minh châu Âu',rate:.21},JP:{name:'Nhật Bản',rate:.10},
+KR:{name:'Hàn Quốc',rate:.10},CN:{name:'Trung Quốc',rate:.13},
+TH:{name:'Thái Lan',rate:.07},SG:{name:'Singapore',rate:.09}};
+function alaBalKey(d){return ['alaBalance','balance','ala','coins']
+ .find(k=>k in d)||'alaBalance'}
+function alaImg(file){return new Promise(res=>{
+ const img=new Image();img.onload=()=>{
+ const c=document.createElement('canvas');
+ const s=Math.min(1,800/img.width);
+ c.width=img.width*s;c.height=img.height*s;
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ res(c.toDataURL('image/jpeg',.7))};
+ img.src=URL.createObjectURL(file)})}
+async function alaMyInfo(){
+ const s=await db.collection('users').doc(auth.currentUser.uid).get();
+ const d=s.data()||{};
+ return{name:d.name||d.displayName||'Người bán',
+ address:d.address||d.diaChi||'Chưa cập nhật địa chỉ xác minh',
+ verified:!!(d.verified||d.kyc||d.phoneVerified)};
+}
+alaCatList=async function(name){
+ const p=alaPanel(),me=await alaMyInfo();
+ p.innerHTML='<h3>'+name+'</h3><p>Đang tải...</p>';
+ const snap=await db.collection('products')
+ .where('category','==',name).limit(50).get();
+ const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+ const countries=Object.entries(ALA_TAX)
+ .map(([k,v])=>`<option value="${k}">${v.name} (${v.rate*100}%)</option>`).join('');
+ p.innerHTML='<h3>'+name+'</h3><p style="opacity:.7">Tổng tin: '
+ +items.length+'</p>'
+ +(items.length?items.map(i=>`
+ <div style="padding:12px 0;border-bottom:1px solid #333">
+ ${i.image?`<img src="${i.image}" style="width:100%;border-radius:12px">`:''}
+ <b>${i.name}</b><br>${i.price} ALA (${alaFmt(i.price/10)} Pi)
+ · Còn: ${i.qty??1}<br>
+ <span style="opacity:.8">${i.desc||''}</span><br>
+ <span style="font-size:13px;opacity:.7">👤 ${i.sellerName||''}
+ ${i.verified?'✔ Đã xác minh':''}<br>📍 ${i.address||''}</span>
+ <select id="ship_${i.id}">
+ <option value="robot">🤖 Robot vận chuyển (+0,1 ALA)</option>
+ <option value="import">🌍 Xuất nhập khẩu (có thuế)</option>
+ <option value="cross">✈️ Xuyên biên giới không thuế (cần giấy phép)</option>
+ </select>
+ <select id="taxCountry_${i.id}">${countries}</select>
+ <select id="taxPay_${i.id}">
+ <option value="ALA">Đóng thuế bằng ALA</option>
+ <option value="fiat">Đóng thuế bằng fiat</option>
+ </select>
+ ${i.seller===auth.currentUser.uid
+ ?`<button class="btn" onclick="alaDelProduct('${i.id}','${name}')">🗑 Xóa / gỡ bỏ</button>`
+ :`<button class="btn" onclick="alaBuy('${i.id}',this)">💳 Thanh toán</button>`}
+ </div>`).join(''):'<p>Chưa có tin nào</p>')
+ +`<h4>📦 Kệ của tôi: đăng bán</h4>
+ <p style="opacity:.7;font-size:13px">👤 ${me.name}
+ ${me.verified?'✔ Đã xác minh':'⚠ Chưa xác minh'}<br>📍 ${me.address}</p>
+ <input id="alaPName" placeholder="Tên mặt hàng / dịch vụ">
+ <input id="alaPPrice" type="number" placeholder="Giá ALA">
+ <input id="alaPQty" type="number" placeholder="Số lượng" value="1">
+ <input id="alaPDesc" placeholder="Mô tả">
+ <input id="alaPCustoms" type="number"
+ placeholder="Giá trị khai hải quan (fiat, chỉ để tính thuế)">
+ <input id="alaPCurrency" placeholder="Loại fiat khai thuế (VND, USD...)" value="VND">
+ <input id="alaPImg" type="file" accept="image/*">
+ <label style="display:block;margin:8px 0">
+ <input type="checkbox" id="alaSafe" style="width:auto">
+ Tôi xác nhận hàng an toàn, không phải chất cấm, vũ khí
+ hay hàng gây rủi ro cho con người</label>
+ <input id="alaLicense" placeholder="Số giấy phép / văn bản xác nhận an toàn (nếu xuyên biên giới)">
+ <button class="btn" onclick="alaPostCat('${name}',this)">Đăng lên kệ</button>
+ <p style="opacity:.6;font-size:12px">Thuế suất tham khảo theo quy định
+ hiện hành từng quốc gia, có thể thay đổi theo mặt hàng và chính sách.</p>`;
+};
+alaPostCat=async function(name,btn){run(btn,async()=>{
+ if(!alaPName.value||!alaPPrice.value)throw new Error('Nhập tên và giá');
+ if(!alaSafe.checked)throw new Error('Phải xác nhận an toàn hàng hóa');
+ const me=await alaMyInfo();
+ const image=alaPImg.files[0]?await alaImg(alaPImg.files[0]):'';
+ await db.collection('products').add({
+ name:alaPName.value,price:+alaPPrice.value,qty:+alaPQty.value||1,
+ desc:alaPDesc.value,image,category:name,
+ customsValue:+alaPCustoms.value||0,currency:alaPCurrency.value||'VND',
+ seller:auth.currentUser.uid,sellerName:me.name,
+ address:me.address,verified:me.verified,
+ safetyConfirmed:true,license:alaLicense.value||'',
+ createdAt:Date.now()});
+ show('Đã đăng lên kệ');alaCatList(name)})};
+async function alaDelProduct(id,cat){
+ if(!confirm('Gỡ bỏ sản phẩm này?'))return;
+ await db.collection('products').doc(id).delete();
+ show('Đã gỡ bỏ');alaCatList(cat);
+}
+async function alaBuy(id,btn){run(btn,async()=>{
+ const ship=document.getElementById('ship_'+id).value;
+ const country=document.getElementById('taxCountry_'+id).value;
+ const taxPay=document.getElementById('taxPay_'+id).value;
+ const pref=db.collection('products').doc(id);
+ const ps=await pref.get(),prod=ps.data();
+ if(!prod||(prod.qty??1)<1)throw new Error('Hết hàng');
+ if(ship==='cross'&&!prod.license)
+ throw new Error('Hàng xuyên biên giới chưa có giấy phép an toàn');
+ const rate=ALA_TAX[country].rate;
+ let taxALA=0,taxFiat=0,total=prod.price;
+ if(ship==='robot')total+=0.1;
+ if(ship==='import'){
+  if(taxPay==='ALA'){taxALA=prod.price*rate;total+=taxALA}
+  else{
+   if(!prod.customsValue)
+   throw new Error('Người bán chưa khai giá trị hải quan để tính thuế fiat');
+   taxFiat=prod.customsValue*rate;
+  }
+ }
+ total+=0.00001;
+ const meRef=db.collection('users').doc(auth.currentUser.uid);
+ const sellerRef=db.collection('users').doc(prod.seller);
+ await db.runTransaction(async tx=>{
+  const me=await tx.get(meRef),se=await tx.get(sellerRef);
+  const md=me.data()||{},sd=se.data()||{};
+  const mk=alaBalKey(md),sk=alaBalKey(sd);
+  if((md[mk]||0)<total)throw new Error('Không đủ ALA');
+  tx.update(meRef,{[mk]:(md[mk]||0)-total});
+  tx.update(sellerRef,{[sk]:(sd[sk]||0)+prod.price});
+  tx.update(pref,{qty:(prod.qty??1)-1});
+ });
+ await db.collection('orders').add({buyer:auth.currentUser.uid,
+ seller:prod.seller,productId:id,product:prod.name,
+ total,ship,taxCountry:country,taxRate:rate,taxPay,
+ taxALA,taxFiat,currency:prod.currency||'VND',
+ taxStatus:taxFiat?'Chờ đóng thuế fiat':'Đã đóng',
+ createdAt:Date.now()});
+ await alaLog('Mua hàng',-total,prod.name+' · '+ship
+ +(taxALA?' · thuế '+alaFmt(taxALA)+' ALA':'')
+ +(taxFiat?' · thuế '+taxFiat.toLocaleString()+' '+(prod.currency||'VND'):''));
+ show('Thanh toán '+alaFmt(total)+' ALA'
+ +(taxFiat?' · Còn đóng thuế '+taxFiat.toLocaleString()
+ +' '+(prod.currency||'VND'):''));
+ alaCatList(prod.category);
+})}
 </script>
