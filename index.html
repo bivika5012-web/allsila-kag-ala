@@ -903,8 +903,8 @@ alaDoSwap=async function(btn){
  const ala=swDir.value==='toALA'?amt*rate:amt;
  await alaLog('Swap '+sym,ala,swDir.value+' '+amt+' '+sym);
 };
-new MutationObserver(alaBtns).observe(document.body,{childList:true,subtree:true});
-alaBtns();
+//new MutationObserver(alaBtns).observe(document.body,{childList:true,subtree:true});
+//alaBtns();
 </script><script>
 function alaMenuFix(){
  ['alaLedBtn','alaWPBtn'].forEach(id=>{
