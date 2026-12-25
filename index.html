@@ -905,4 +905,23 @@ alaDoSwap=async function(btn){
 };
 new MutationObserver(alaBtns).observe(document.body,{childList:true,subtree:true});
 alaBtns();
+</script><script>
+function alaMenuFix(){
+ ['alaLedBtn','alaWPBtn'].forEach(id=>{
+  const el=document.getElementById(id);if(el)el.remove()});
+ if(document.getElementById('alaLedMenu'))return;
+ const anchor=[...document.querySelectorAll('button')]
+ .find(b=>b.textContent.includes('Doanh nghiệp'));
+ if(!anchor)return;
+ const mk=(id,text,fn)=>{
+  const b=document.createElement('button');
+  b.id=id;b.textContent=text;b.className=anchor.className;
+  b.style.cssText=anchor.style.cssText;b.onclick=fn;return b;
+ };
+ const led=mk('alaLedMenu','📒 Sổ cái ALA & Pi',alaLedgerOpen);
+ const wp=mk('alaWPMenu','📜 Sách trắng',alaWPOpen);
+ anchor.after(wp);anchor.after(led);
+}
+new MutationObserver(alaMenuFix).observe(document.body,{childList:true,subtree:true});
+alaMenuFix();
 </script>
