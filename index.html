@@ -1347,4 +1347,15 @@ render();setInterval(render,3000);
 }
 setInterval(buildStats,1000);
 })();
+</script><style>
+#alaLangBtn{display:none!important}
+#alaLangBtn2{width:58px!important;max-width:58px!important;height:38px!important;padding:0!important;right:12px!important;bottom:170px!important;border-radius:999px!important;font-size:14px!important}
+</style>
+<script>
+setInterval(function(){
+var old=document.getElementById('alaLangBtn');
+if(old)old.remove();
+var b=document.getElementById('alaLangBtn2');
+if(b){b.style.setProperty('width','58px','important');b.style.setProperty('max-width','58px','important');}
+},300);
 </script>
