@@ -11,8 +11,8 @@
 .top{background:#090e24;padding:10px;text-align:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #232a55}
 .menuBtn{position:absolute;left:12px;top:12px;width:44px;height:44px;border-radius:12px;background:#171e42;color:#f5c542;font-size:22px;margin:0;padding:0}
 .logo{font-size:20px;font-weight:900}.logo span{color:#f5c542}
-.coin{width:58px;height:58px;border-radius:50%;margin:0 auto 4px;color:transparent;font-size:0;background:#000 center/cover;box-shadow:0 0 18px #f5c54266;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23000'/%3E%3Ccircle cx='50' cy='50' r='45' fill='none' stroke='%23f5c542' stroke-width='4'/%3E%3Cpath d='M18 74 L42 22 L60 60 L50 60 L42 39 L31 63 L49 54 L44 63 Z' fill='%23f5c542'/%3E%3Cpath d='M52 76 C58 58 68 44 64 30 C74 42 64 62 58 76 Z' fill='%234f6bff'/%3E%3Cpath d='M62 76 L76 42 L88 76 L76 76 L72 64 L66 76 Z' fill='%233b4bff'/%3E%3Ctext x='50' y='90' font-size='8' fill='%23f5c542' text-anchor='middle' font-family='Arial' letter-spacing='2'%3EALLSILA KAG%3C/text%3E%3C/svg%3E")}
-.coin.big{width:150px;height:150px}
+.coin{width:58px;height:58px;border-radius:50%;margin:0 auto 4px;color:transparent;font-size:0;background:#000 center/cover;box-shadow:0 0 18px #f5c54266;background-image:url(logo.jpg),url(logo.png)}
+.coin.big{width:130px;height:130px}
 .balanceTop{font-size:26px;font-weight:900;color:#f5c542}
 .wrap{max-width:440px;margin:auto;padding:18px}
 .card{background:#0b1026;padding:20px;border-radius:20px;margin:16px 0;border:1px solid #1e2650}
@@ -25,148 +25,208 @@ button{background:#f5c542;color:#050816;font-weight:bold}button:disabled{opacity
 .red{background:#3a0d1c;color:#ffb3c2}.hidden{display:none!important}
 #msg,#homeMsg{text-align:center;min-height:22px;color:#9df0a5}
 .mineWrap{position:relative;width:240px;height:240px;margin:22px auto}
-.ring{position:absolute;inset:0;border-radius:50%}
-.mineBtn{position:absolute;inset:16px;width:auto;border-radius:50%;margin:0;font-size:28px;font-weight:900;background:#050816;color:transparent;border:4px solid #f5c542;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23000'/%3E%3Cpath d='M18 74 L42 22 L60 60 L50 60 L42 39 L31 63 L49 54 L44 63 Z' fill='%23f5c542'/%3E%3Cpath d='M52 76 C58 58 68 44 64 30 C74 42 64 62 58 76 Z' fill='%234f6bff'/%3E%3Cpath d='M62 76 L76 42 L88 76 L76 76 L72 64 L66 76 Z' fill='%233b4bff'/%3E%3Ctext x='50' y='90' font-size='8' fill='%23f5c542' text-anchor='middle' font-family='Arial' letter-spacing='2'%3EALLSILA KAG%3C/text%3E%3C/svg%3E");background-size:cover;background-position:center}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f5c542 0deg,#171e42 0deg)}
+.mineBtn{position:absolute;inset:16px;width:auto;height:auto;border-radius:50%;margin:0;color:transparent;font-size:0;background:#000 center/cover;border:4px solid #f5c542;background-image:url(logo.jpg),url(logo.png)}
 .count{text-align:center;font-size:34px;font-weight:900;color:#f5c542;letter-spacing:2px}
 .drawer{position:fixed;inset:0;background:#000a;z-index:20}
 .panel{background:#090e24;width:84%;max-width:340px;height:100%;padding:20px;overflow:auto}
 .panel button{text-align:left;background:#11183a;color:#fff;border:1px solid #232a55}
 .check{display:flex;gap:12px;align-items:center;background:#11183a;border:1px solid #232a55;border-radius:14px;padding:16px;margin:10px 0}
 .row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #1e2650}
-.row span{color:#aeb8e8}.row b{text-align:right}
+.row span{color:#aeb8e8}.row b{text-align:right;word-break:break-all}
+.bal{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;margin:10px 0;background:#11183a;border:1px solid #232a55}
+.dot{width:16px;height:16px;border-radius:50%;flex:none}
+.d1{background:#ff8c1a}.d2{background:linear-gradient(135deg,#ff3d00,#ffc400)}.d3{background:linear-gradient(135deg,#2979ff,#7c4dff)}.d0{background:#90a4ae}
+.bal div{flex:1}.bal b{font-size:18px}
+.c1{color:#ff8c1a}.c2{color:#ffb300}.c3{color:#8c7bff}
+.bar{display:flex;height:12px;border-radius:8px;overflow:hidden;background:#171e42;margin:14px 0}
+.bar i{display:block;height:100%}
 .wp h3{color:#f5c542;margin:26px 0 8px}.wp p{color:#e6eaff}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#03040d;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:10px;z-index:9}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#03040d;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:10px;z-index:9;border-top:1px solid #1e2650}
 .nav button{background:none;color:#aeb8e8;margin:0;padding:8px;font-size:13px}
+li{margin:9px 0}
 </style></head><body>
 <div id="google_translate_element" class="hidden"></div>
-<div class="top"><button class="menuBtn hidden" id="menuBtn" onclick="openMenu()">☰</button>
+<div class="top">
+<button class="menuBtn hidden" id="menuBtn" onclick="openMenu()">☰</button>
 <div class="logo"><div class="coin">A</div>Allsila <span>Kag ALA</span></div>
 <div class="balanceTop hidden" id="topBalance">0 ALA</div></div>
 
-<div class="drawer hidden" id="drawer" onclick="if(event.target===this)closeMenu()"><div class="panel">
-<div class="coin">A</div><h2>Allsila Kag ALA</h2><p class="center small" id="menuUser"></p>
-<button onclick="go('Home')">🏠 Trang chủ</button><button onclick="go('Wallet')">👛 Ví ALA</button>
-<button onclick="go('Whitelist')">✅ Danh sách trắng</button><button onclick="go('Mainnet')">🚀 Mainnet Checklist</button>
-<button onclick="go('Whitepaper')">📄 Sách trắng</button><button onclick="go('Region')">📍 Quốc gia & Vị trí</button>
-<button onclick="go('Settings')">⚙️ Cài đặt</button><button onclick="go('Support')">🎧 Hỗ trợ</button>
-<button onclick="go('Profile')">👤 Hồ sơ</button><button class="red" onclick="deleteAccount()">🗑️ Xóa tài khoản</button>
-<button class="dark" onclick="logout()">Đăng xuất</button><button class="dark" onclick="closeMenu()">Đóng</button>
+<div class="drawer hidden" id="drawer" onclick="if(event.target===this)closeMenu()">
+<div class="panel"><div class="coin">A</div><h2>Allsila Kag ALA</h2>
+<p class="center small" id="menuUser"></p>
+<button onclick="go('Home')">🏠 Trang chủ</button>
+<button onclick="go('Wallet')">👛 Ví ALA</button>
+<button onclick="go('Lockup')">🔒 Khóa ALA</button>
+<button onclick="go('Node')">🖥️ Node</button>
+<button onclick="go('Whitelist')">✅ Danh sách trắng</button>
+<button onclick="go('Mainnet')">🚀 Mainnet Checklist</button>
+<button onclick="go('Whitepaper')">📄 Sách trắng</button>
+<button onclick="go('Region')">📍 Quốc gia & Vị trí</button>
+<button onclick="go('Settings')">⚙️ Cài đặt</button>
+<button onclick="go('Support')">🎧 Hỗ trợ</button>
+<button onclick="go('Profile')">👤 Hồ sơ</button>
+<button class="red" onclick="deleteAccount()">🗑️ Xóa tài khoản</button>
+<button class="dark" onclick="logout()">Đăng xuất</button>
+<button class="dark" onclick="closeMenu()">Đóng</button>
 </div></div>
 
 <div class="wrap">
-<div class="card" id="loginBox"><div class="coin big">A</div>
-<h1>Allsila Kag <span class="gold">ALA</span></h1>
+<div class="card" id="loginBox">
+<div class="coin big">A</div><h1>Allsila Kag <span class="gold">ALA</span></h1>
 <label>🌐 Ngôn ngữ</label><select id="langLogin" onchange="setLang(this.value)"></select>
 <label>📍 Quốc gia / Vùng</label><select id="countryLogin" onchange="setCountry(this.value)"></select>
 <button class="google" onclick="loginGoogle(this)">Đăng nhập bằng Google</button><hr>
-<input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Mật khẩu">
+<input id="email" type="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Mật khẩu">
 <button onclick="loginEmail(this)">Đăng nhập</button>
 <button class="dark" onclick="registerEmail(this)">Tạo tài khoản</button>
 <button class="dark" onclick="forgotPass()">Quên mật khẩu</button><hr>
 <input id="phone" type="tel" placeholder="Số điện thoại"><div id="recaptcha"></div>
 <button onclick="sendOTP(this)">Gửi mã OTP</button>
 <input id="otp" inputmode="numeric" placeholder="Mã OTP">
-<button class="dark" onclick="verifyOTP(this)">Xác nhận</button><p id="msg"></p></div>
+<button class="dark" onclick="verifyOTP(this)">Xác nhận</button>
+<p id="msg"></p></div>
 
 <div id="homeBox" class="hidden">
-<section id="tabHome"><p id="userInfo" class="center"></p><p id="regionInfo" class="center small"></p>
+<section id="tabHome">
+<p id="userInfo" class="center"></p><p id="regionInfo" class="center small"></p>
+<div class="bar"><i id="bar1" style="background:#ff8c1a"></i><i id="bar2" style="background:linear-gradient(90deg,#ff3d00,#ffc400)"></i><i id="bar3" style="background:linear-gradient(90deg,#2979ff,#7c4dff)"></i></div>
+<div id="balanceBox"></div>
 <div class="mineWrap"><div class="ring" id="ring"></div>
 <button class="mineBtn" id="mineBtn" onclick="startMining()">ALA</button></div>
-<p class="center">0.42 ALA/giờ</p><p class="count" id="countdown">--:--:--</p>
+<p class="center" id="rateText">0.42 ALA/giờ</p>
+<p class="count" id="countdown">--:--:--</p>
 <p class="center"><b class="gold" id="pending">0.0000 ALA</b></p>
 <button id="claimBtn" onclick="claimMining(this)" disabled>Nhận ALA</button>
-<button class="dark" onclick="copyReferral()">👥 Mời bạn bè</button></section>
+<button class="dark" onclick="copyReferral()">👥 Mời bạn bè</button>
+</section>
 
-<section id="tabWallet" class="hidden"><div class="card"><h2>Ví ALA</h2>
-<p class="center" style="font-size:36px"><b class="gold" id="walletBalance">0 ALA</b></p>
-<p class="small" id="myUid"></p><button class="dark" onclick="copyReferral()">Sao chép địa chỉ ví</button></div>
-<div class="card"><h3>Lịch sử</h3><ul id="history"><li>Chưa có giao dịch</li></ul></div></section>
+<section id="tabWallet" class="hidden">
+<div class="card"><h2>Ví ALA</h2><div id="walletBox"></div>
+<p class="small" id="myUid"></p>
+<button class="dark" onclick="copyReferral()">Sao chép địa chỉ ví</button></div>
+<div class="card"><h3>Lịch sử</h3><ul id="history"><li>Chưa có giao dịch</li></ul></div>
+</section>
+
+<section id="tabLockup" class="hidden"><div class="card">
+<h2>🔒 Khóa ALA</h2>
+<div id="lockInfo"></div>
+<label>Tỷ lệ khóa</label>
+<select id="lockPercent"><option value="0">0%</option><option value="50">50%</option><option value="90">90%</option><option value="100">100%</option></select>
+<label>Thời gian khóa</label>
+<select id="lockMonths"><option value="0.5">2 tuần</option><option value="6">6 tháng</option><option value="12">1 năm</option><option value="36">3 năm</option></select>
+<button onclick="saveLockup(this)">Xác nhận khóa</button>
+</div></section>
+
+<section id="tabNode" class="hidden"><div class="card">
+<h2>🖥️ Node ALA</h2><div id="nodeInfo"></div>
+<button id="nodeBtn" onclick="toggleNode(this)">Đăng ký Node</button>
+</div></section>
 
 <section id="tabWhitelist" class="hidden"><h2>Danh sách trắng</h2><div id="whitelistBox"></div></section>
-<section id="tabMainnet" class="hidden"><h2>Mainnet Checklist</h2><div id="mainnetBox"></div></section>
+
+<section id="tabMainnet" class="hidden"><h2>Mainnet Checklist</h2>
+<div id="mainnetBox"></div>
+<div class="card"><h3>Di chuyển Mainnet</h3><div id="transferBox"></div>
+<button id="transferBtn" onclick="requestTransfer(this)">Đăng ký di chuyển</button></div>
+</section>
 
 <section id="tabWhitepaper" class="hidden"><div class="card wp">
 <div class="coin big">A</div><h2>Sách trắng</h2>
-<p class="center gold"><b>Allsila Kag ALA</b></p><p class="center small">Phiên bản 1.0</p>
-<h3>1. ALA là gì?</h3><p>ALA là token cộng đồng của hệ sinh thái Allsila Kag, được phân phối qua đào trên điện thoại. Mọi người trên thế giới đều tham gia được, không cần máy đào đắt tiền, không cần kiến thức kỹ thuật. Mục tiêu là xây dựng cộng đồng toàn cầu sở hữu token từ giai đoạn đầu, trước Mainnet.</p>
-<h3>2. Vấn đề ALA giải quyết</h3><p>Đào coin truyền thống tốn điện, tốn tiền mua máy, chỉ dành cho người có vốn. Nhiều người biết crypto quá muộn khi giá đã cao. ALA cho đào miễn phí trên điện thoại theo chu kỳ 24 giờ, người tham gia sớm được tốc độ cao hơn.</p>
-<h3>3. Thuật toán đào ALA</h3><p>ALA dùng cơ chế đào theo phiên (Session Mining). Mỗi phiên đúng 24 giờ.</p>
-<div class="row"><span>Tốc độ cơ bản</span><b>0.42 ALA/giờ</b></div>
-<div class="row"><span>Chu kỳ</span><b>24 giờ</b></div>
-<div class="row"><span>Phần thưởng</span><b>10 ALA</b></div>
-<div class="row"><span>Công thức</span><b>ALA = 0.42 × số giờ</b></div>
-<p>Bấm đào, hệ thống ghi thời gian bắt đầu trên máy chủ. ALA tăng dần theo thời gian thực. Hết 24 giờ nút Nhận ALA mới mở, nhận xong bấm đào phiên mới. Không nhận giữa phiên được. Không tua đồng hồ điện thoại gian lận được vì tính theo máy chủ.</p>
-<h3>4. Giảm tốc độ đào</h3><p>Để tránh lạm phát, tốc độ giảm theo số người dùng:</p>
+<p class="center gold"><b>Allsila Kag ALA</b></p>
+<p class="center small">Phiên bản 1.0</p>
+<h3>1. ALA là gì?</h3>
+<p>ALA là token cộng đồng của hệ sinh thái Allsila Kag, phân phối qua đào trên điện thoại cho người dùng toàn cầu, không cần máy đào, không cần nạp tiền.</p>
+<h3>2. Thuật toán đào</h3>
+<p>Đào theo phiên 24 giờ. Tốc độ cơ bản 0.42 ALA/giờ, mỗi phiên 10 ALA. Thời gian tính từ máy chủ, hết phiên mới nhận được.</p>
 <div class="row"><span>Dưới 10.000 người</span><b>0.42 ALA/giờ</b></div>
 <div class="row"><span>10.000 người</span><b>0.21 ALA/giờ</b></div>
 <div class="row"><span>100.000 người</span><b>0.10 ALA/giờ</b></div>
 <div class="row"><span>1.000.000 người</span><b>0.05 ALA/giờ</b></div>
-<div class="row"><span>10.000.000 người</span><b>0.02 ALA/giờ</b></div>
-<p>Càng đông người đào, mỗi người nhận càng ít, giữ ALA khan hiếm lâu dài.</p>
-<h3>5. Tổng cung & phân bổ</h3>
-<div class="row"><span>Tổng cung tối đa</span><b>1.000.000.000 ALA</b></div>
+<h3>3. Ba phần số dư</h3>
+<p><b class="c1">Màu cam:</b> thưởng giới thiệu, chờ người được mời xác minh.</p>
+<p><b class="c2">Màu đỏ vàng:</b> ALA tự khai thác solo.</p>
+<p><b class="c3">Màu xanh tím:</b> ALA đã di chuyển Mainnet sau khi hệ thống phân tích và duyệt.</p>
+<h3>4. Thưởng giới thiệu</h3>
+<p>Khi người được mời và người mời cùng đào, cả hai được thưởng thêm 25% tốc độ đào. Phần thưởng này nằm ở phần màu cam.</p>
+<h3>5. Khóa ALA</h3>
+<p>Khóa một phần ALA trong thời gian dài hơn sẽ tăng tốc độ đào. Khóa càng nhiều, càng lâu, tốc độ tăng càng cao.</p>
+<h3>6. Node</h3>
+<p>Node giúp vận hành mạng lưới ALA, kiểm tra giao dịch và nhận thưởng Node khi được duyệt.</p>
+<h3>7. Tổng cung</h3>
+<div class="row"><span>Tổng cung</span><b>1.000.000.000 ALA</b></div>
 <div class="row"><span>Cộng đồng đào</span><b>70%</b></div>
 <div class="row"><span>Hệ sinh thái</span><b>15%</b></div>
 <div class="row"><span>Đội ngũ</span><b>10%</b></div>
 <div class="row"><span>Dự trữ</span><b>5%</b></div>
-<p>Tổng cung cố định, không in thêm. 70% cho cộng đồng là phần lớn nhất.</p>
-<h3>6. Công dụng ALA</h3><p>Thanh toán dịch vụ, mua bán giữa người dùng, thưởng giới thiệu, ứng dụng và trò chơi trong hệ sinh thái, giao dịch sau Mainnet.</p>
-<h3>7. Ví ALA</h3><p>Mỗi tài khoản có ví riêng, xem số dư và lịch sử đào. Giai đoạn Mainnet, người dùng tạo ví Mainnet và chuyển ALA đã đào vào đó.</p>
-<h3>8. KYC & Danh sách trắng</h3><p>Chống tài khoản ảo: xác minh Email hoặc số điện thoại, khai quốc gia, khu vực, hoàn thành KYC. Chỉ tài khoản thật đủ Mainnet Checklist mới vào Danh sách trắng và chuyển ALA lên Mainnet.</p>
-<h3>9. Bảo mật</h3><p>Đăng nhập Google, Email, mật khẩu, OTP điện thoại. Số dư lưu trên máy chủ, đổi máy vẫn còn ALA. Không chia sẻ mật khẩu, OTP cho ai. Đội ngũ ALA không bao giờ hỏi mật khẩu hay OTP.</p>
-<h3>10. Cộng đồng toàn cầu</h3><p>Hỗ trợ hơn 230 quốc gia và vùng, nhiều ngôn ngữ, múi giờ, tiền tệ địa phương.</p>
-<h3>11. Lộ trình</h3>
-<div class="check"><span>✅</span><span>Giai đoạn 1: Ra mắt ALA, đào trên điện thoại, ví ALA</span></div>
-<div class="check"><span>⬜</span><span>Giai đoạn 2: KYC, Danh sách trắng, giới thiệu bạn bè</span></div>
-<div class="check"><span>⬜</span><span>Giai đoạn 3: Ví Mainnet, chuyển ALA lên Mainnet</span></div>
-<div class="check"><span>⬜</span><span>Giai đoạn 4: Chuyển ALA giữa người dùng, thanh toán</span></div>
-<div class="check"><span>⬜</span><span>Giai đoạn 5: Hệ sinh thái ứng dụng, mở rộng toàn cầu</span></div>
-<h3>12. Lưu ý</h3><p>ALA đang phát triển, giá trị phụ thuộc cộng đồng và hệ sinh thái. Đào miễn phí, không cần nạp tiền.</p>
-<p class="center gold"><b>Allsila Kag ALA</b></p></div></section>
+<h3>8. KYC & Di chuyển Mainnet</h3>
+<p>Hệ thống phân tích tài khoản, quốc gia, khu vực và KYC. Duyệt xong, ALA chờ di chuyển tự chuyển sang phần xanh tím Mainnet. Tài khoản ảo bị loại bỏ.</p>
+<h3>9. Lộ trình</h3>
+<div class="check"><span>✅</span><span>Giai đoạn 1: Đào ALA, Ví ALA</span></div>
+<div class="check"><span>⬜</span><span>Giai đoạn 2: KYC, Danh sách trắng, Node</span></div>
+<div class="check"><span>⬜</span><span>Giai đoạn 3: Di chuyển Mainnet</span></div>
+<div class="check"><span>⬜</span><span>Giai đoạn 4: Chuyển ALA, thanh toán</span></div>
+<div class="check"><span>⬜</span><span>Giai đoạn 5: Hệ sinh thái toàn cầu</span></div>
+<p class="small center">© Allsila Kag ALA</p>
+</div></section>
 
-<section id="tabRegion" class="hidden"><div class="card"><h2>Quốc gia & Vị trí</h2>
+<section id="tabRegion" class="hidden"><div class="card">
+<h2>Quốc gia & Vị trí</h2>
 <label>Quốc gia / Vùng</label><select id="country" onchange="countryChanged()"></select>
-<label>Tỉnh / Thành phố</label><input id="city"><label>Khu vực</label><input id="area">
+<label>Tỉnh / Thành phố</label><input id="city">
+<label>Khu vực</label><input id="area">
 <div class="row"><span>Múi giờ</span><b id="timezoneText">-</b></div>
 <div class="row"><span>Tiền tệ</span><b id="currencyText">-</b></div>
 <div class="row"><span>Mã điện thoại</span><b id="dialText">-</b></div>
 <div class="row"><span>Vị trí GPS</span><b id="gpsText">Chưa bật</b></div>
 <button class="dark" onclick="detectLocation(this)">📍 Bật vị trí</button>
-<button onclick="saveRegion(this)">Lưu</button></div></section>
+<button onclick="saveRegion(this)">Lưu</button>
+</div></section>
 
-<section id="tabSettings" class="hidden"><div class="card"><h2>Cài đặt</h2>
+<section id="tabSettings" class="hidden"><div class="card">
+<h2>Cài đặt</h2>
 <label>Tên hiển thị</label><input id="displayName">
+<label>Mã người mời</label><input id="referrerCode" placeholder="Mã người mời">
 <label>🌐 Ngôn ngữ</label><select id="lang" onchange="setLang(this.value)"></select>
 <label>📍 Quốc gia / Vùng</label><select id="countrySettings" onchange="setCountry(this.value)"></select>
-<label>Thông báo</label><select id="notify"><option value="on">Bật</option><option value="off">Tắt</option></select>
+<label>Thông báo</label>
+<select id="notify"><option value="on">Bật</option><option value="off">Tắt</option></select>
 <button onclick="saveSettings(this)">Lưu</button>
-<button class="dark" onclick="go('Region')">📍 Quốc gia & Vị trí</button>
-<button class="dark" onclick="forgotPass()">Đổi mật khẩu</button></div></section>
+<button class="dark" onclick="forgotPass()">Đổi mật khẩu</button>
+</div></section>
 
 <section id="tabSupport" class="hidden"><h2>Hỗ trợ</h2><div class="card">
 <button class="dark" onclick="supportMail('Tài khoản')">Tài khoản</button>
 <button class="dark" onclick="supportMail('Đào ALA')">Đào ALA</button>
 <button class="dark" onclick="supportMail('Ví ALA')">Ví ALA</button>
 <button class="dark" onclick="supportMail('KYC')">KYC</button>
-<button class="dark" onclick="supportMail('Báo lỗi')">Báo lỗi</button></div></section>
+<button class="dark" onclick="supportMail('Node')">Node</button>
+<button class="dark" onclick="supportMail('Báo lỗi')">Báo lỗi</button>
+</div></section>
 
-<section id="tabProfile" class="hidden"><div class="card"><h2>Hồ sơ</h2><div id="profileBox"></div>
-<button class="dark" onclick="go('Region')">📍 Quốc gia & Vị trí</button>
+<section id="tabProfile" class="hidden"><div class="card">
+<h2>Hồ sơ</h2><div id="profileBox"></div>
+<button class="dark" onclick="go('Lockup')">🔒 Khóa ALA</button>
+<button class="dark" onclick="go('Node')">🖥️ Node</button>
 <button class="dark" onclick="go('Settings')">⚙️ Cài đặt</button>
 <button class="red" onclick="deleteAccount()">🗑️ Xóa tài khoản</button>
-<button class="dark" onclick="logout()">Đăng xuất</button></div></section>
-<p id="homeMsg"></p></div></div>
+<button class="dark" onclick="logout()">Đăng xuất</button>
+</div></section>
+<p id="homeMsg"></p>
+</div></div>
 
 <nav class="nav hidden" id="bottomNav">
-<button onclick="go('Home')">🏠<br>Trang chủ</button><button onclick="go('Wallet')">👛<br>Ví</button>
-<button onclick="go('Mainnet')">🚀<br>Mainnet</button><button onclick="openMenu()">☰<br>Tùy chọn</button></nav>
-
-<script>
+<button onclick="go('Home')">🏠<br>Trang chủ</button>
+<button onclick="go('Wallet')">👛<br>Ví</button>
+<button onclick="go('Mainnet')">🚀<br>Mainnet</button>
+<button onclick="openMenu()">☰<br>Tùy chọn</button>
+</nav><script>
 const firebaseConfig={apiKey:"AIzaSyCD9NNmcVFrCFDvFe029yVskHmzXqwGLO0",authDomain:"allsila-kag-ala.firebaseapp.com",projectId:"allsila-kag-ala",storageBucket:"allsila-kag-ala.firebasestorage.app",messagingSenderId:"67638397970",appId:"1:67638397970:web:4151575807ee88d2ac5ccb"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
 let currentUser=null,userData={},confirmResult=null,gps=null;
-const RATE=10/24,SESSION=86400000,TABS=['Home','Wallet','Whitelist','Mainnet','Whitepaper','Region','Settings','Support','Profile'];
+const SESSION=86400000,TABS=['Home','Wallet','Lockup','Node','Whitelist','Mainnet','Whitepaper','Region','Settings','Support','Profile'];
 const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
 const LANGS="vi en af am ar az be bg bn bs ca ceb co cs cy da de el eo es et eu fa fi fr fy ga gd gl gu ha haw he hi hmn hr ht hu hy id ig is it ja jw ka kk km kn ko ku ky la lb lo lt lv mg mi mk ml mn mr ms mt my ne nl no ny or pa pl ps pt ro ru sd si sk sl sm sn so sq sr st su sv sw ta te tg th tr uk ur uz xh yi yo zh-CN zh-TW zu fil".split(" ");
 function langName(c){try{return new Intl.DisplayNames([c],{type:'language'}).of(c.split('-')[0])||c}catch(e){return c}}
@@ -178,23 +238,21 @@ function setLang(c){localStorage.setItem('alaLang',c);
 document.cookie=c==='vi'?'googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT':'googtrans=/vi/'+c+';path=/';location.reload()}
 function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'vi',autoDisplay:false},'google_translate_element')}
 const COUNTRIES="AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
-const DIAL={VN:'+84',US:'+1',GB:'+44',CN:'+86',JP:'+81',KR:'+82',TH:'+66',ID:'+62',MY:'+60',PH:'+63',SG:'+65',IN:'+91',AU:'+61',CA:'+1',DE:'+49',FR:'+33',BR:'+55',RU:'+7',KH:'+855',LA:'+856',MM:'+95',TW:'+886',HK:'+852'};
-const CUR={VN:'VND',US:'USD',GB:'GBP',CN:'CNY',JP:'JPY',KR:'KRW',TH:'THB',ID:'IDR',MY:'MYR',PH:'PHP',SG:'SGD',IN:'INR',AU:'AUD',CA:'CAD',DE:'EUR',FR:'EUR',BR:'BRL',RU:'RUB',KH:'KHR',LA:'LAK',MM:'MMK',TW:'TWD',HK:'HKD'};
+const DIAL={VN:'+84',US:'+1',GB:'+44',CN:'+86',JP:'+81',KR:'+82',TH:'+66',ID:'+62',MY:'+60',PH:'+63',SG:'+65',IN:'+91',AU:'+61',CA:'+1',DE:'+49',FR:'+33',ES:'+34',IT:'+39',BR:'+55',MX:'+52',RU:'+7',TR:'+90',AE:'+971',SA:'+966',EG:'+20',NG:'+234',ZA:'+27',KE:'+254',PK:'+92',BD:'+880',KH:'+855',LA:'+856',MM:'+95',TW:'+886',HK:'+852'};
+const CUR={VN:'VND',US:'USD',GB:'GBP',CN:'CNY',JP:'JPY',KR:'KRW',TH:'THB',ID:'IDR',MY:'MYR',PH:'PHP',SG:'SGD',IN:'INR',AU:'AUD',CA:'CAD',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',BR:'BRL',MX:'MXN',RU:'RUB',TR:'TRY',AE:'AED',SA:'SAR',EG:'EGP',NG:'NGN',ZA:'ZAR',KE:'KES',PK:'PKR',BD:'BDT',KH:'KHR',LA:'LAK',MM:'MMK',TW:'TWD',HK:'HKD'};
 function countryName(c){try{return new Intl.DisplayNames([localStorage.getItem('alaLang')||'vi'],{type:'region'}).of(c)||c}catch(e){return c}}
 function flag(c){return c.replace(/./g,ch=>String.fromCodePoint(127397+ch.charCodeAt(0)))}
 function buildCountries(){const h=COUNTRIES.map(c=>'<option value="'+c+'">'+flag(c)+' '+countryName(c)+' ('+c+')</option>').join('');
 $('country').innerHTML=h;$('countryLogin').innerHTML=h;$('countrySettings').innerHTML=h;
 const s=localStorage.getItem('alaCountry')||'VN';
 $('country').value=s;$('countryLogin').value=s;$('countrySettings').value=s;
-if(!$('country').value){$('country').value='VN';$('countryLogin').value='VN';$('countrySettings').value='VN'}
-countryChanged(false)}
+if(!$('country').value)$('country').value='VN';countryChanged(false)}
 function setCountry(c){localStorage.setItem('alaCountry',c);buildCountries()}
-function countryChanged(save=true){const c=$('country').value||'VN';if(save)localStorage.setItem('alaCountry',c);
+function countryChanged(save=true){const c=$('country').value;if(save)localStorage.setItem('alaCountry',c);
 $('countryLogin').value=c;$('countrySettings').value=c;
 $('timezoneText').textContent=TZ;$('currencyText').textContent=CUR[c]||'-';$('dialText').textContent=DIAL[c]||'-'}
-function detectLocation(btn){if(!navigator.geolocation){show('Thiết bị không hỗ trợ vị trí',true);return}
-btn.disabled=true;navigator.geolocation.getCurrentPosition(p=>{
-gps={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)};
+function detectLocation(btn){if(!navigator.geolocation)return;btn.disabled=true;
+navigator.geolocation.getCurrentPosition(p=>{gps={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)};
 $('gpsText').textContent=gps.lat+', '+gps.lng;btn.disabled=false;show('Đã bật vị trí',true)},
 ()=>{btn.disabled=false;show('Chưa cấp quyền vị trí',true)},{timeout:10000})}
 function saveRegion(btn){run(btn,async()=>{const c=$('country').value;localStorage.setItem('alaCountry',c);
@@ -223,24 +281,44 @@ function closeMenu(){$('drawer').classList.add('hidden')}
 function go(n){TABS.forEach(t=>$('tab'+t).classList.toggle('hidden',t!==n));closeMenu();window.scrollTo(0,0)}
 function item(ok,t){return '<div class="check"><span>'+(ok?'✅':'⬜')+'</span><span>'+t+'</span></div>'}
 function row(k,v){return '<div class="row"><span>'+k+'</span><b>'+(v||'-')+'</b></div>'}
+function balRow(dot,label,val,cls){return '<div class="bal"><span class="dot '+dot+'"></span><div>'+label+'</div><b class="'+cls+'">'+val.toFixed(4)+' ALA</b></div>'}
+function balances(){const solo=userData.soloBalance!=null?userData.soloBalance:(userData.balance||0);
+return{ref:userData.referralBalance||0,solo:solo,main:userData.mainnetBalance||0,pend:userData.pendingTransfer||0}}
+function lockBoost(){const p=userData.lockPercent||0,m=userData.lockMonths||0;
+const f=m>=36?1.5:m>=12?1:m>=6?.6:m>0?.2:0;return 1+(p/100)*f}
+function nodeBoost(){return userData.nodeStatus==='running'?0.1:0}
+function rate(){return (10/24)*lockBoost()*(1+nodeBoost())}
 function renderLists(){if(!currentUser)return;
-const e=!!currentUser.email,p=!!currentUser.phoneNumber,n=!!(userData.name||currentUser.displayName),
-m=(userData.balance||0)>0,c=!!userData.country,ci=!!userData.city,g=!!userData.gps;
-$('whitelistBox').innerHTML=item(true,'Tài khoản')+item(e,'Email')+item(p,'Số điện thoại')+item(n,'Tên hiển thị')+item(c,'Quốc gia / Vùng')+item(ci,'Tỉnh / Thành phố')+item(g,'Vị trí')+item(false,'KYC');
-$('mainnetBox').innerHTML=item(true,'Tài khoản ALA')+item(m,'Đào ALA')+item(e||p,'Xác minh liên hệ')+item(c&&ci,'Quốc gia & Khu vực')+item(false,'KYC')+item(false,'Ví Mainnet')+item(false,'Xác nhận chuyển ALA')+item(false,'Danh sách trắng');
+const b=balances(),total=b.ref+b.solo+b.main+b.pend;
+const html=balRow('d1','Thưởng giới thiệu',b.ref,'c1')+balRow('d2','Tự khai thác',b.solo,'c2')
++(b.pend>0?balRow('d0','Chờ di chuyển',b.pend,''):'')
++(b.main>0?balRow('d3','Đã di chuyển Mainnet',b.main,'c3'):'');
+$('balanceBox').innerHTML=html;$('walletBox').innerHTML=html;
+$('topBalance').textContent=total.toFixed(4)+' ALA';
+$('bar1').style.width=(total?b.ref/total*100:0)+'%';
+$('bar2').style.width=(total?(b.solo+b.pend)/total*100:0)+'%';
+$('bar3').style.width=(total?b.main/total*100:0)+'%';
+$('rateText').textContent=rate().toFixed(4)+' ALA/giờ';
+const hasEmail=!!currentUser.email,hasPhone=!!currentUser.phoneNumber,hasName=!!(userData.name||currentUser.displayName);
+$('whitelistBox').innerHTML=item(true,'Tài khoản')+item(hasEmail,'Email')+item(hasPhone,'Số điện thoại')+item(hasName,'Tên hiển thị')+item(!!userData.country,'Quốc gia / Vùng')+item(!!userData.city,'Tỉnh / Thành phố')+item(!!userData.gps,'Vị trí')+item(false,'KYC');
+$('mainnetBox').innerHTML=item(true,'Tài khoản ALA')+item(total>0,'Đào ALA')+item(hasEmail||hasPhone,'Xác minh liên hệ')+item(!!(userData.country&&userData.city),'Quốc gia & Khu vực')+item(false,'KYC')+item(b.pend>0||b.main>0,'Đăng ký di chuyển')+item(b.main>0,'Đã di chuyển Mainnet');
+$('transferBox').innerHTML=row('Chờ di chuyển',b.pend.toFixed(4)+' ALA')+row('Trạng thái',userData.transferStatus||'Chưa đăng ký')+row('Đã di chuyển Mainnet',b.main.toFixed(4)+' ALA');
+$('transferBtn').disabled=b.solo<=0||b.pend>0;
+$('lockInfo').innerHTML=row('Đang khóa',(userData.lockPercent||0)+'%')+row('Thời gian',(userData.lockMonths||0)+' tháng')+row('Tăng tốc độ','+'+Math.round((lockBoost()-1)*100)+'%');
+$('nodeInfo').innerHTML=row('Trạng thái',userData.nodeStatus==='running'?'Đang chạy':userData.nodeStatus==='pending'?'Chờ duyệt':'Chưa đăng ký')+row('Thưởng Node','+10% tốc độ đào')+row('Thiết bị',navigator.platform);
+$('nodeBtn').textContent=userData.nodeStatus==='running'?'Tắt Node':userData.nodeStatus==='pending'?'Bật Node':'Đăng ký Node';
 $('regionInfo').textContent=userData.country?flag(userData.country)+' '+countryName(userData.country)+(userData.city?' · '+userData.city:''):'';
-$('profileBox').innerHTML=row('Tên',userData.name||currentUser.displayName)+row('Email',currentUser.email)+
-row('Số điện thoại',currentUser.phoneNumber)+row('Quốc gia',userData.country?flag(userData.country)+' '+countryName(userData.country):'')+
-row('Tỉnh / Thành phố',userData.city)+row('Khu vực',userData.area)+row('Múi giờ',userData.timezone||TZ)+
-row('Tiền tệ',userData.currency)+row('Ngôn ngữ',userData.lang||'vi')+row('UID',currentUser.uid);
+$('profileBox').innerHTML=row('Tên',userData.name||currentUser.displayName)+row('Email',currentUser.email)+row('Số điện thoại',currentUser.phoneNumber)
++row('Quốc gia',userData.country?flag(userData.country)+' '+countryName(userData.country):'')+row('Tỉnh / Thành phố',userData.city)
++row('Múi giờ',userData.timezone||TZ)+row('Mã mời của bạn',currentUser.uid)+row('Người mời',userData.referredBy);
 if(userData.country&&$('country').value!==userData.country){$('country').value=userData.country;countryChanged(false)}
 if(document.activeElement!==$('city'))$('city').value=userData.city||'';
 if(document.activeElement!==$('area'))$('area').value=userData.area||'';
+if(document.activeElement!==$('referrerCode'))$('referrerCode').value=userData.referredBy||'';
 if(userData.gps)$('gpsText').textContent=userData.gps.lat+', '+userData.gps.lng}
-function miningInfo(){const s=userData.miningStartedAt||0,el=s?Math.min(Date.now()-s,SESSION):0;
-return{active:!!s&&el<SESSION,done:!!s&&el>=SESSION,elapsed:el,pending:s?el/3600000*RATE:0,left:SESSION-el}}
-function render(){if(!currentUser)return;const bal=userData.balance||0,m=miningInfo();
-$('topBalance').textContent=bal.toFixed(4)+' ALA';$('walletBalance').textContent=bal.toFixed(4)+' ALA';
+function miningInfo(){const s=userData.miningStartedAt||0,e=s?Math.min(Date.now()-s,SESSION):0;
+return{active:!!s&&e<SESSION,done:!!s&&e>=SESSION,elapsed:e,pending:s?e/3600000*rate():0,left:SESSION-e}}
+function render(){if(!currentUser)return;const m=miningInfo();
 $('pending').textContent=m.pending.toFixed(4)+' ALA';
 $('ring').style.background='conic-gradient(#f5c542 '+(m.elapsed/SESSION*360)+'deg,#171e42 0deg)';
 $('claimBtn').disabled=!m.done;
@@ -252,21 +330,47 @@ setInterval(render,1000);
 async function startMining(){const m=miningInfo();if(m.active||m.done)return;
 await db.collection('users').doc(currentUser.uid).update({miningStartedAt:Date.now()})}
 function claimMining(btn){run(btn,async()=>{if(!miningInfo().done)return;
-await db.collection('users').doc(currentUser.uid).update({balance:firebase.firestore.FieldValue.increment(10),miningStartedAt:0});
-try{await db.collection('users').doc(currentUser.uid).collection('history').add({text:'Đào ALA',amount:10,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){}
-show('+10 ALA',true)})}
-async function copyReferral(){const t='Allsila Kag ALA\nhttps://bivika5012-web.github.io/allsila-kag-ala/\n'+currentUser.uid;
-try{await navigator.clipboard.writeText(t);show('Đã sao chép',true)}catch(e){prompt('',t)}}
-function saveSettings(btn){run(btn,async()=>{const name=$('displayName').value.trim(),c=$('countrySettings').value;
-localStorage.setItem('alaCountry',c);if(name)await currentUser.updateProfile({displayName:name});
-await db.collection('users').doc(currentUser.uid).update({name:name||userData.name||'',lang:$('lang').value,notify:$('notify').value,country:c,countryName:countryName(c),timezone:TZ,currency:CUR[c]||'',dialCode:DIAL[c]||''});
+const solo=10*lockBoost()*(1+nodeBoost()),bonus=userData.referredBy?solo*0.25:0;
+const b=balances();
+await db.collection('users').doc(currentUser.uid).update({
+soloBalance:b.solo+solo,referralBalance:b.ref+bonus,balance:b.solo+solo+b.ref+bonus+b.main+b.pend,miningStartedAt:0});
+if(userData.referredBy){try{await db.collection('users').doc(userData.referredBy)
+.update({referralBalance:firebase.firestore.FieldValue.increment(bonus)})}catch(e){}}
+try{await db.collection('users').doc(currentUser.uid).collection('history')
+.add({text:'Đào ALA',amount:+solo.toFixed(4),createdAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){}
+show('+'+solo.toFixed(4)+' ALA',true)})}
+function requestTransfer(btn){run(btn,async()=>{const b=balances();if(b.solo<=0)return;
+await db.collection('users').doc(currentUser.uid).update({
+pendingTransfer:b.pend+b.solo,soloBalance:0,transferStatus:'Đang phân tích'});
+show('Đang phân tích',true)})}
+function saveLockup(btn){run(btn,async()=>{
+await db.collection('users').doc(currentUser.uid).update({
+lockPercent:+$('lockPercent').value,lockMonths:+$('lockMonths').value,lockStartedAt:Date.now()});
+show('Đã khóa',true)})}
+function toggleNode(btn){run(btn,async()=>{
+const next=userData.nodeStatus==='running'?'pending':userData.nodeStatus==='pending'?'running':'pending';
+await db.collection('users').doc(currentUser.uid).update({nodeStatus:next,nodeDevice:navigator.platform});
 show('Đã lưu',true)})}
-function supportMail(t){location.href='mailto:?subject='+encodeURIComponent('[ALA] '+t)}
+async function copyReferral(){const t='Allsila Kag ALA\nhttps://bivika5012-web.github.io/allsila-kag-ala/\nMã mời: '+currentUser.uid;
+try{await navigator.clipboard.writeText(t);show('Đã sao chép',true)}catch(e){prompt('',t)}}
+function saveSettings(btn){run(btn,async()=>{
+const name=$('displayName').value.trim(),c=$('countrySettings').value,ref=$('referrerCode').value.trim();
+localStorage.setItem('alaCountry',c);
+if(name)await currentUser.updateProfile({displayName:name});
+await db.collection('users').doc(currentUser.uid).update({name:name||userData.name||'',lang:$('lang').value,
+notify:$('notify').value,country:c,countryName:countryName(c),timezone:TZ,currency:CUR[c]||'',dialCode:DIAL[c]||'',
+referredBy:(ref&&ref!==currentUser.uid)?ref:(userData.referredBy||'')});
+show('Đã lưu',true)})}
+function supportMail(t){location.href='mailto:?subject='+encodeURIComponent('[ALA] '+t)+'&body='+encodeURIComponent('UID: '+(currentUser?currentUser.uid:'')+'\n\n')}
 async function deleteAccount(){closeMenu();if(!confirm('Xóa tài khoản?'))return;
 if(prompt('Nhập XOA để xác nhận')!=='XOA')return;
 try{await db.collection('users').doc(currentUser.uid).delete();await currentUser.delete()}catch(e){show(errText(e),true)}}
 async function loadUser(user){const ref=db.collection('users').doc(user.uid),snap=await ref.get(),c=localStorage.getItem('alaCountry')||'VN';
-if(!snap.exists)await ref.set({balance:0,email:user.email||'',phone:user.phoneNumber||'',name:user.displayName||'',country:c,countryName:countryName(c),city:'',area:'',timezone:TZ,currency:CUR[c]||'',dialCode:DIAL[c]||'',lang:localStorage.getItem('alaLang')||'vi',miningStartedAt:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+if(!snap.exists)await ref.set({balance:0,soloBalance:0,referralBalance:0,pendingTransfer:0,mainnetBalance:0,
+email:user.email||'',phone:user.phoneNumber||'',name:user.displayName||'',country:c,countryName:countryName(c),
+city:'',area:'',timezone:TZ,currency:CUR[c]||'',dialCode:DIAL[c]||'',lang:localStorage.getItem('alaLang')||'vi',
+miningStartedAt:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+else{const d=snap.data();if(d.soloBalance==null)await ref.update({soloBalance:d.balance||0,referralBalance:0,pendingTransfer:0,mainnetBalance:0})}
 ref.onSnapshot(s=>{userData=s.data()||{};render()});
 ref.collection('history').orderBy('createdAt','desc').limit(10).onSnapshot(s=>{
 $('history').innerHTML=s.empty?'<li>Chưa có giao dịch</li>':s.docs.map(d=>{const h=d.data();
