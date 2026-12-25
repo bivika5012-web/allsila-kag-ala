@@ -1063,4 +1063,8 @@ async function alaBuy(id,btn){run(btn,async()=>{
  +' '+(prod.currency||'VND'):''));
  alaCatList(prod.category);
 })}
+</script><script>
+alaBtns=function(){};
+['alaLedBtn','alaWPBtn'].forEach(id=>{
+ const el=document.getElementById(id);if(el)el.remove()});
 </script>
