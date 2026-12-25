@@ -547,4 +547,37 @@ e.innerHTML=svg;e.style.background='#000';e.style.overflow='hidden';
 function loginGoogle(btn){run(btn,async()=>{
 try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}
 catch(e){show(errText(e))}})}
+</script><script>
+async function alaPhoneBox(){
+ if(document.getElementById('alaPhone'))return;
+ const btn=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Lưu');
+ if(!btn||!auth.currentUser)return;
+ const d=document.createElement('div');d.id='alaPhone';
+ d.innerHTML=`<p>📱 Số điện thoại</p>
+ <div style="display:flex;gap:8px">
+ <select id="alaCC" style="width:42%"><option value="+84">🇻🇳 Việt Nam +84</option></select>
+ <input id="alaNum" type="tel" placeholder="901234567" style="flex:1">
+ </div>
+ <p id="alaPhoneSt" style="opacity:.7">Chưa xác minh</p>
+ <button class="btn" onclick="alaSavePhone(this)">Lưu số điện thoại</button>`;
+ btn.before(d);
+ try{const cs=await(await fetch('https://restcountries.com/v3.1/all?fields=name,idd,flag')).json();
+ cs.sort((a,b)=>a.name.common.localeCompare(b.name.common));
+ alaCC.innerHTML=cs.filter(c=>c.idd.root).map(c=>{
+ const code=c.idd.root+(c.idd.suffixes?.[0]||'');
+ return `<option value="${code}" ${code==='+84'?'selected':''}>${c.flag} ${c.name.common} ${code}</option>`}).join('')}catch(e){}
+ const s=await db.collection('users').doc(auth.currentUser.uid).get();
+ const p=s.data()?.phone;
+ if(p){alaPhoneSt.textContent='Đã lưu: '+p+' · Chưa xác minh';
+ const m=p.match(/^(\+\d+?)(\d{6,})$/);if(m){alaCC.value=m[1];alaNum.value=m[2]}}
+}
+async function alaSavePhone(btn){run(btn,async()=>{
+ let n=alaNum.value.replace(/\D/g,'').replace(/^0+/,'');
+ if(n.length<6)throw new Error('Số điện thoại chưa đúng');
+ const phone=alaCC.value+n;
+ await db.collection('users').doc(auth.currentUser.uid)
+ .set({phone,phoneVerified:false},{merge:true});
+ alaPhoneSt.textContent='Đã lưu: '+phone+' · Chưa xác minh';
+ show('Đã lưu số '+phone)})}
+new MutationObserver(alaPhoneBox).observe(document.body,{childList:true,subtree:true});
 </script>
