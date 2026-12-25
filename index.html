@@ -14,8 +14,8 @@ body{font-family:sans-serif;background:#050816;color:#fff;margin:0;padding:0 0 8
 .top{background:#090e24;padding:10px;text-align:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #232a55}
 .menuBtn{position:absolute;left:12px;top:12px;width:44px;height:44px;border-radius:12px;background:#171e42;color:#f5c542;font-size:22px;margin:0;padding:0}
 .logo{font-size:20px;font-weight:900}.logo span{color:#f5c542}
-.coin{width:48px;height:48px;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#f5c542;background:radial-gradient(circle at 35% 30%,#2b3570,#050816 70%);border:3px solid #f5c542}
-.coin.big{width:130px;height:130px;font-size:54px;border-width:4px}
+.coin{width:56px;height:56px;border-radius:50%;margin:0 auto 4px;color:transparent;font-size:0;background-color:#000;background-size:cover;background-position:center;box-shadow:0 0 18px #f5c54266;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff3b0'/%3E%3Cstop offset='.5' stop-color='%23f5c542'/%3E%3Cstop offset='1' stop-color='%23a8740a'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236ea8ff'/%3E%3Cstop offset='.6' stop-color='%232b3bff'/%3E%3Cstop offset='1' stop-color='%237b2bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='200' fill='black'/%3E%3Ccircle cx='100' cy='100' r='92' fill='%23050816' stroke='url(%23g)' stroke-width='7'/%3E%3Ccircle cx='100' cy='100' r='82' fill='none' stroke='%23f5c542' stroke-width='1.5'/%3E%3Cpath d='M38 138 L88 42 L118 104 L102 104 L88 72 L66 116 L96 102 L92 112 L58 126 L44 146 Z' fill='url(%23g)'/%3E%3Cpath d='M104 140 L132 82 L160 140 L146 140 L132 108 L118 128 L154 128 L154 140 Z' fill='url(%23b)'/%3E%3Cpath d='M72 144 C92 104 118 78 126 54 C132 82 108 118 86 144 Z' fill='url(%23b)' opacity='.95'/%3E%3Cpath d='M118 44 L121 54 L131 57 L121 60 L118 70 L115 60 L105 57 L115 54 Z' fill='url(%23g)'/%3E%3Ctext x='100' y='168' text-anchor='middle' font-family='Georgia' font-size='15' letter-spacing='4' fill='%23f5c542'%3EALLSILA KAG%3C/text%3E%3C/svg%3E")}
+.coin.big{width:170px;height:170px}
 .balanceTop{font-size:26px;font-weight:900;color:#f5c542}
 .wrap{max-width:440px;margin:auto;padding:18px}
 .card{background:#0b1026;padding:20px;border-radius:20px;margin:16px 0;border:1px solid #1e2650}
@@ -123,15 +123,12 @@ li{margin:9px 0}
 <h2>Sách trắng</h2>
 <p class="center gold"><b>Allsila Kag ALA</b></p>
 <p class="center small">Phiên bản 1.0 · Tài liệu chính thức của dự án</p>
-
 <h3>1. ALA là gì?</h3>
 <p>ALA là token cộng đồng của hệ sinh thái Allsila Kag. ALA được tạo ra để mọi người trên thế giới đều có thể tham gia đào, tích lũy và sử dụng tài sản số ngay trên điện thoại, không cần máy đào đắt tiền, không cần kiến thức kỹ thuật.</p>
 <p>Mục tiêu của ALA là xây dựng một cộng đồng toàn cầu, nơi mỗi người dùng thật đều có cơ hội sở hữu token từ giai đoạn đầu, trước khi dự án bước vào Mainnet.</p>
-
 <h3>2. Vấn đề ALA giải quyết</h3>
 <p>Đào coin truyền thống tốn điện, tốn tiền mua máy và chỉ dành cho người có vốn. Nhiều người biết đến crypto quá muộn, khi giá đã cao.</p>
 <p>ALA giải quyết bằng cách cho đào miễn phí trên điện thoại theo chu kỳ 24 giờ. Người tham gia sớm được tốc độ cao hơn. Người tham gia sau vẫn đào được nhưng tốc độ giảm dần, tạo sự công bằng cho người tiên phong.</p>
-
 <h3>3. Thuật toán đào ALA</h3>
 <p>ALA sử dụng cơ chế đào theo phiên, gọi là Session Mining. Mỗi phiên kéo dài đúng 24 giờ.</p>
 <div class="row"><span>Tốc độ cơ bản</span><b>0.42 ALA/giờ</b></div>
@@ -140,7 +137,6 @@ li{margin:9px 0}
 <div class="row"><span>Công thức</span><b>ALA = 0.42 × số giờ</b></div>
 <p>Khi người dùng bấm nút đào, hệ thống ghi lại thời gian bắt đầu trên máy chủ. Số ALA tăng dần theo thời gian thực. Hết 24 giờ, nút Nhận ALA mới mở. Nhận xong, người dùng bấm đào để bắt đầu phiên mới.</p>
 <p>Không thể nhận ALA giữa phiên. Không thể tua thời gian trên điện thoại để gian lận, vì thời gian được tính từ máy chủ, không tính theo đồng hồ máy người dùng.</p>
-
 <h3>4. Giảm tốc độ đào</h3>
 <p>Để tránh lạm phát, tốc độ đào giảm theo số lượng người dùng, gọi là Halving theo cộng đồng:</p>
 <div class="row"><span>Dưới 10.000 người</span><b>0.42 ALA/giờ</b></div>
@@ -149,7 +145,6 @@ li{margin:9px 0}
 <div class="row"><span>1.000.000 người</span><b>0.05 ALA/giờ</b></div>
 <div class="row"><span>10.000.000 người</span><b>0.02 ALA/giờ</b></div>
 <p>Càng đông người đào, mỗi người nhận càng ít. Đây là cách giữ ALA khan hiếm và có giá trị lâu dài.</p>
-
 <h3>5. Tổng cung và phân bổ token</h3>
 <div class="row"><span>Tổng cung tối đa</span><b>1.000.000.000 ALA</b></div>
 <div class="row"><span>Cộng đồng đào</span><b>700.000.000 · 70%</b></div>
@@ -157,31 +152,24 @@ li{margin:9px 0}
 <div class="row"><span>Đội ngũ phát triển</span><b>100.000.000 · 10%</b></div>
 <div class="row"><span>Dự trữ</span><b>50.000.000 · 5%</b></div>
 <p>Tổng cung cố định, không in thêm. 70% dành cho cộng đồng đào là tỷ lệ lớn nhất, đúng tinh thần token của người dùng.</p>
-
 <h3>6. Công dụng của ALA</h3>
 <p>ALA được dùng trong hệ sinh thái Allsila Kag: thanh toán dịch vụ, mua bán hàng hóa giữa người dùng, thưởng cho người giới thiệu, tham gia ứng dụng và trò chơi trong hệ sinh thái, và giao dịch sau khi lên Mainnet.</p>
-
 <h3>7. Ví ALA</h3>
 <p>Mỗi tài khoản có một ví ALA riêng. Ví hiển thị số dư, lịch sử đào và mã ví của người dùng. Giai đoạn Mainnet, người dùng tạo ví Mainnet riêng và chuyển ALA đã đào vào ví đó.</p>
-
 <h3>8. KYC và Danh sách trắng</h3>
 <p>Để chống tài khoản ảo và đào gian lận, người dùng cần xác minh Email hoặc số điện thoại, khai quốc gia, khu vực và hoàn thành KYC danh tính.</p>
 <p>Chỉ tài khoản thật, hoàn thành đủ các bước trong Mainnet Checklist, mới được vào Danh sách trắng và chuyển ALA lên Mainnet. ALA của tài khoản ảo sẽ bị loại bỏ.</p>
-
 <h3>9. Bảo mật</h3>
 <p>Tài khoản được bảo vệ bằng đăng nhập Google, Email, mật khẩu và mã OTP điện thoại. Số dư và phiên đào lưu trên máy chủ, không lưu trên điện thoại, nên đổi máy vẫn còn nguyên ALA.</p>
 <p>Người dùng không chia sẻ mật khẩu và mã OTP cho bất kỳ ai. Đội ngũ ALA không bao giờ hỏi mật khẩu hay OTP.</p>
-
 <h3>10. Cộng đồng toàn cầu</h3>
 <p>ALA hỗ trợ người dùng ở hơn 230 quốc gia và vùng lãnh thổ, nhiều ngôn ngữ, múi giờ và tiền tệ địa phương. Mỗi người dùng khai quốc gia và khu vực của mình để cộng đồng phát triển đúng theo từng nước.</p>
-
 <h3>11. Lộ trình phát triển</h3>
 <div class="check"><span>✅</span><span><b>Giai đoạn 1</b><br>Ra mắt ALA, đào trên điện thoại, ví ALA</span></div>
 <div class="check"><span>⬜</span><span><b>Giai đoạn 2</b><br>KYC, Danh sách trắng, giới thiệu bạn bè</span></div>
 <div class="check"><span>⬜</span><span><b>Giai đoạn 3</b><br>Ví Mainnet, chuyển ALA lên Mainnet</span></div>
 <div class="check"><span>⬜</span><span><b>Giai đoạn 4</b><br>Chuyển ALA giữa người dùng, thanh toán</span></div>
 <div class="check"><span>⬜</span><span><b>Giai đoạn 5</b><br>Hệ sinh thái ứng dụng, mở rộng toàn cầu</span></div>
-
 <h3>12. Lưu ý</h3>
 <p>ALA đang trong giai đoạn phát triển. Giá trị của ALA phụ thuộc vào cộng đồng và hệ sinh thái trong tương lai. Người dùng tham gia đào miễn phí, không cần nạp tiền.</p>
 <p class="center gold"><b>Allsila Kag ALA</b></p>
@@ -377,4 +365,24 @@ async function deleteAccount(){
 }
 async function loadUser(user){
  const ref=db.collection('users').doc(user.uid),snap=await ref.get(),c=localStorage.getItem('alaCountry')||'VN';
- if(!snap.exists)await ref.set({balance:0,email:user.email||'',phone:user.phoneNumber||'',name:user.displayName||'',country
+ if(!snap.exists)await ref.set({balance:0,email:user.email||'',phone:user.phoneNumber||'',name:user.displayName||'',country:c,countryName:countryName(c),city:'',area:'',timezone:TZ,currency:CUR[c]||'',dialCode:DIAL[c]||'',lang:localStorage.getItem('alaLang')||'vi',miningStartedAt:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ ref.onSnapshot(s=>{userData=s.data()||{};render();});
+ ref.collection('history').orderBy('createdAt','desc').limit(10).onSnapshot(s=>{$('history').innerHTML=s.empty?'<li>Chưa có giao dịch</li>':s.docs.map(d=>{const h=d.data();return '<li>'+h.text+' <b class="gold">+'+h.amount+' ALA</b></li>';}).join('');});
+}
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+ $('loginBox').classList.toggle('hidden',!!user);
+ $('homeBox').classList.toggle('hidden',!user);
+ $('bottomNav').classList.toggle('hidden',!user);
+ $('topBalance').classList.toggle('hidden',!user);
+ $('menuBtn').classList.toggle('hidden',!user);
+ if(user){
+  const name=user.displayName||user.email||user.phoneNumber;
+  $('userInfo').textContent=name;$('menuUser').textContent=name;
+  $('myUid').textContent=user.uid;$('displayName').value=user.displayName||'';
+  try{await loadUser(user);}catch(e){show(e.message,true);}
+ }
+});
+</script>
+</body>
+</html>
