@@ -4,57 +4,196 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Allsila Kag - ALA</title>
+<link rel="icon" href="logo.png">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
-body{font-family:sans-serif;background:#0f0f14;color:#fff;margin:0;padding:20px}
-.card{max-width:420px;margin:40px auto;background:#1a1a22;padding:24px;border-radius:16px}
-h1{text-align:center}.ala{color:#f5c542}
-input,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:0;box-sizing:border-box;font-size:16px}
-input{background:#262633;color:#fff}
-button{background:#f5c542;font-weight:bold;cursor:pointer}
-.google{background:#fff;color:#111}
-.hidden{display:none}#msg{color:#ff8a8a;text-align:center}
-.balance{font-size:36px;text-align:center;color:#f5c542;font-weight:bold}
+*{box-sizing:border-box}
+body{font-family:sans-serif;background:#050816;color:#fff;margin:0;padding:0 0 84px}
+.top{background:#090e24;padding:16px;text-align:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #232a55}
+.logo{font-size:26px;font-weight:900}.logo span{color:#f5c542}
+.logoImg{width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px}
+.loginLogo{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px}
+.balanceTop{font-size:34px;font-weight:900;color:#f5c542;margin-top:6px}
+.wrap{max-width:440px;margin:auto;padding:18px}
+.card{background:#0b1026;padding:22px;border-radius:20px;margin:16px 0;border:1px solid #1e2650;box-shadow:0 8px 24px #0009}
+h1{text-align:center}.center{text-align:center}.gold{color:#f5c542}
+.small{font-size:13px;color:#aeb8e8;word-break:break-all}
+input,button{width:100%;padding:14px;margin:7px 0;border-radius:12px;border:0;font-size:16px}
+input{background:#050816;color:#fff;border:1px solid #232a55}
+button{background:#f5c542;color:#050816;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.98)}button:disabled{opacity:.5}
+.google{background:#fff;color:#111}.dark{background:#171e42;color:#fff;border:1px solid #2b3570}
+.red{background:#2a1020;color:#ffb3c2}
+.hidden{display:none!important}
+#msg,#homeMsg{text-align:center;min-height:22px;color:#9df0a5}
+.mineWrap{position:relative;width:250px;height:250px;margin:28px auto}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f5c542 0deg,#171e42 0deg)}
+.mineBtn{position:absolute;inset:16px;width:auto;height:auto;border-radius:50%;margin:0;font-size:30px;font-weight:900;background:linear-gradient(rgba(5,8,22,.2),rgba(5,8,22,.68)),url('logo.png') center/cover;color:#f5c542;border:4px solid #f5c542;box-shadow:0 0 38px #4f6bff66;text-shadow:0 2px 8px #000}
+.rate{text-align:center;font-size:18px}
+.count{text-align:center;font-size:30px;font-weight:900;color:#f5c542}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
+.menu div{background:#11183a;padding:16px 6px;border-radius:16px;font-size:14px;border:1px solid #232a55}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#03040d;display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px;z-index:9;border-top:1px solid #1e2650}
+.nav button{background:none;color:#aeb8e8;margin:0;padding:8px;font-size:14px}
+.nav button.active{color:#f5c542}
+li{margin:9px 0;color:#eee}
 </style>
 </head>
 <body>
+
+<div class="top">
+<div class="logo"><img class="logoImg" src="logo.png" alt="ALA">Allsila <span>Kag ALA</span></div>
+<div class="balanceTop hidden" id="topBalance">0 ALA</div>
+</div>
+
+<div class="wrap">
 <div class="card" id="loginBox">
-<h1>Allsila Kag<br><span class="ala">ALA</span></h1>
-<button class="google" onclick="loginGoogle()">Đăng nhập bằng Google</button>
+<img class="loginLogo" src="logo.png" alt="ALA">
+<h1>Chào mừng đến<br><span class="gold">ALA</span></h1>
+<button class="google" onclick="loginGoogle(this)">Đăng nhập bằng Google</button>
 <hr>
 <input id="email" type="email" placeholder="Email">
 <input id="pass" type="password" placeholder="Mật khẩu">
-<button onclick="loginEmail()">Đăng nhập Email</button>
-<button onclick="registerEmail()">Tạo tài khoản Email</button>
+<button onclick="loginEmail(this)">Đăng nhập Email</button>
+<button class="dark" onclick="registerEmail(this)">Tạo tài khoản Email</button>
+<button class="dark" onclick="forgotPass()">Quên mật khẩu</button>
 <hr>
-<input id="phone" placeholder="+849xxxxxxxx">
+<input id="phone" type="tel" placeholder="039xxxxxxxx">
 <div id="recaptcha"></div>
-<button onclick="sendOTP()">Gửi mã OTP điện thoại</button>
-<input id="otp" placeholder="Nhập mã OTP">
-<button onclick="verifyOTP()">Xác nhận OTP</button>
+<button onclick="sendOTP(this)">Gửi mã OTP điện thoại</button>
+<input id="otp" inputmode="numeric" placeholder="Nhập mã OTP">
+<button class="dark" onclick="verifyOTP(this)">Xác nhận OTP</button>
 <p id="msg"></p>
 </div>
-<div class="card hidden" id="homeBox">
-<h1>Allsila Kag</h1>
-<p id="userInfo" style="text-align:center"></p>
-<div class="balance">0 ALA</div>
-<p style="text-align:center">Số dư token ALA của bạn</p>
-<button onclick="logout()">Đăng xuất</button>
+
+<div id="homeBox" class="hidden">
+<section id="tabHome">
+<p id="userInfo" class="center"></p>
+<div class="mineWrap">
+<div class="ring" id="ring"></div>
+<button class="mineBtn" id="mineBtn" onclick="startMining()">⚡<br>ALA</button>
 </div>
+<p class="rate">Tốc độ đào: <b class="gold">0.42 ALA/giờ</b></p>
+<p class="count" id="countdown">Sẵn sàng đào</p>
+<p class="center">Đang tích lũy: <b class="gold" id="pending">0.0000 ALA</b></p>
+<button onclick="claimMining(this)">Nhận ALA đã đào</button>
+<div class="row">
+<button class="dark" onclick="dailyCheckin(this)">🎁 Điểm danh +50</button>
+<button class="dark" onclick="copyReferral()">👥 Mời bạn bè</button>
+</div>
+<div class="card"><div class="menu">
+<div>🛡️<br>KYC<br><span class="small">Sắp ra mắt</span></div>
+<div>💬<br>Cộng đồng<br><span class="small">Sắp ra mắt</span></div>
+<div>🛒<br>Chợ ALA<br><span class="small">Sắp ra mắt</span></div>
+</div></div>
+</section>
+
+<section id="tabWallet" class="hidden">
+<div class="card">
+<h2>Ví ALA</h2>
+<p class="center" style="font-size:36px"><b class="gold" id="walletBalance">0 ALA</b></p>
+<p class="small">Địa chỉ ví / mã của bạn:</p>
+<p class="small" id="myUid"></p>
+<button class="dark" onclick="copyReferral()">Copy địa chỉ ví</button>
+</div>
+<div class="card"><h3>Lịch sử</h3><ul id="history"><li>Chưa có giao dịch</li></ul></div>
+</section>
+
+<section id="tabProfile" class="hidden">
+<div class="card">
+<h2>Hồ sơ</h2>
+<p id="profileInfo"></p>
+<input id="displayName" placeholder="Tên hiển thị">
+<button onclick="saveName(this)">Lưu tên</button>
+<button class="red" onclick="logout()">Đăng xuất</button>
+</div>
+</section>
+<p id="homeMsg"></p>
+</div>
+</div>
+
+<nav class="nav hidden" id="bottomNav">
+<button class="active" onclick="showTab('Home',this)">🏠<br>Trang chủ</button>
+<button onclick="showTab('Wallet',this)">👛<br>Ví</button>
+<button onclick="showTab('Profile',this)">👤<br>Hồ sơ</button>
+</nav>
+
 <script>
 const firebaseConfig={apiKey:"AIzaSyCD9NNmcVFrCFDvFe029yVskHmzXqwGLO0",authDomain:"allsila-kag-ala.firebaseapp.com",projectId:"allsila-kag-ala",storageBucket:"allsila-kag-ala.firebasestorage.app",messagingSenderId:"67638397970",appId:"1:67638397970:web:4151575807ee88d2ac5ccb"};
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const msg=t=>document.getElementById('msg').textContent=t;
-function loginGoogle(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>msg(e.message));}
-function loginEmail(){auth.signInWithEmailAndPassword(email.value,pass.value).catch(e=>msg(e.message));}
-function registerEmail(){auth.createUserWithEmailAndPassword(email.value,pass.value).catch(e=>msg(e.message));}
-let confirmResult;
-function sendOTP(){window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha');auth.signInWithPhoneNumber(phone.value,window.recaptchaVerifier).then(r=>{confirmResult=r;msg('Đã gửi OTP');}).catch(e=>msg(e.message));}
-function verifyOTP(){confirmResult.confirm(otp.value).catch(e=>msg(e.message));}
+const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
+let currentUser=null,userData={},confirmResult=null;
+const RATE=10/24,SESSION=24*60*60*1000;
+function show(t,home){const e=$(home?'homeMsg':'msg');e.textContent=t;e.style.color=t.includes('Lỗi')?'#ffb3c2':'#9df0a5';}
+function errText(e){const m={'auth/invalid-email':'Lỗi: Email sai định dạng','auth/invalid-credential':'Lỗi: Sai thông tin đăng nhập','auth/email-already-in-use':'Lỗi: Email đã có tài khoản','auth/weak-password':'Lỗi: Mật khẩu ít nhất 6 ký tự','auth/invalid-phone-number':'Lỗi: Số điện thoại sai','auth/too-many-requests':'Lỗi: Thử quá nhiều, chờ vài phút'};return m[e.code]||('Lỗi: '+e.message);}
+async function run(btn,fn){if(btn)btn.disabled=true;try{await fn();}catch(e){show(errText(e),!!currentUser);}finally{if(btn)btn.disabled=false;}}
+function loginGoogle(btn){run(btn,()=>auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider()));}
+auth.getRedirectResult().catch(e=>show(errText(e)));
+function loginEmail(btn){run(btn,()=>auth.signInWithEmailAndPassword($('email').value.trim(),$('pass').value));}
+function registerEmail(btn){run(btn,()=>auth.createUserWithEmailAndPassword($('email').value.trim(),$('pass').value));}
+function forgotPass(){run(null,async()=>{await auth.sendPasswordResetEmail($('email').value.trim());show('Đã gửi email đặt lại mật khẩu');});}
+function normalizePhone(p){p=p.replace(/[\s.-]/g,'');if(p.startsWith('0'))p='+84'+p.slice(1);if(!p.startsWith('+'))p='+'+p;return p;}
+function sendOTP(btn){run(btn,async()=>{if(!window.recaptchaVerifier)window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha',{size:'invisible'});confirmResult=await auth.signInWithPhoneNumber(normalizePhone($('phone').value),window.recaptchaVerifier);show('Đã gửi OTP');});}
+function verifyOTP(btn){run(btn,async()=>{if(!confirmResult){show('Lỗi: Gửi OTP trước');return;}await confirmResult.confirm($('otp').value.trim());});}
 function logout(){auth.signOut();}
-auth.onAuthStateChanged(user=>{loginBox.classList.toggle('hidden',!!user);homeBox.classList.toggle('hidden',!user);if(user)userInfo.textContent='Xin chào '+(user.displayName||user.email||user.phoneNumber);});
+function showTab(name,btn){['Home','Wallet','Profile'].forEach(t=>$('tab'+t).classList.toggle('hidden',t!==name));document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+async function addHistory(text,amount){try{await db.collection('users').doc(currentUser.uid).collection('history').add({text,amount,createdAt:firebase.firestore.FieldValue.serverTimestamp()});}catch(e){}}
+function miningInfo(){const start=userData.miningStartedAt||0,elapsed=Math.min(Date.now()-start,SESSION);return{active:start&&elapsed<SESSION,elapsed,pending:start?elapsed/3600000*RATE:0,left:SESSION-elapsed};}
+function render(){
+ const bal=userData.balance||0;
+ $('topBalance').textContent=bal.toFixed(4)+' ALA';
+ $('walletBalance').textContent=bal.toFixed(4)+' ALA';
+ const m=miningInfo();
+ $('pending').textContent=m.pending.toFixed(4)+' ALA';
+ $('ring').style.background='conic-gradient(#f5c542 '+(m.elapsed/SESSION*360)+'deg,#171e42 0deg)';
+ if(m.active){const s=Math.floor(m.left/1000);$('countdown').textContent=String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('mineBtn').innerHTML='⚡<br>ĐANG ĐÀO';}
+ else{$('countdown').textContent=userData.miningStartedAt?'Phiên đào đã xong':'Sẵn sàng đào';$('mineBtn').innerHTML='⚡<br>ALA';}
+}
+setInterval(()=>{if(currentUser)render();},1000);
+async function startMining(){
+ if(miningInfo().active){show('Đang đào rồi, chờ hết phiên nha',true);return;}
+ if(userData.miningStartedAt&&miningInfo().pending>0){show('Nhận ALA phiên cũ trước đã',true);return;}
+ await db.collection('users').doc(currentUser.uid).update({miningStartedAt:Date.now()});
+ show('Bắt đầu đào 24 giờ',true);
+}
+function claimMining(btn){run(btn,async()=>{
+ const m=miningInfo();if(m.pending<0.0001){show('Chưa có ALA để nhận',true);return;}
+ const amount=Number(m.pending.toFixed(4));
+ await db.collection('users').doc(currentUser.uid).update({balance:firebase.firestore.FieldValue.increment(amount),miningStartedAt:0});
+ await addHistory('Đào ALA',amount);show('Đã nhận '+amount+' ALA',true);
+});}
+function dailyCheckin(btn){run(btn,async()=>{
+ const today=new Date().toISOString().slice(0,10);
+ if(userData.lastCheckin===today){show('Hôm nay điểm danh rồi',true);return;}
+ await db.collection('users').doc(currentUser.uid).update({balance:firebase.firestore.FieldValue.increment(50),lastCheckin:today});
+ await addHistory('Điểm danh',50);show('+50 ALA',true);
+});}
+async function copyReferral(){const text='Tham gia Allsila Kag ALA: https://bivika5012-web.github.io/allsila-kag-ala/ Mã: '+currentUser.uid;try{await navigator.clipboard.writeText(text);show('Đã copy',true);}catch(e){prompt('Copy:',text);}}
+function saveName(btn){run(btn,async()=>{const name=$('displayName').value.trim();if(!name)return;await currentUser.updateProfile({displayName:name});await db.collection('users').doc(currentUser.uid).update({name});$('userInfo').textContent='Xin chào '+name;show('Đã lưu tên',true);});}
+async function loadUser(user){
+ const ref=db.collection('users').doc(user.uid),snap=await ref.get();
+ if(!snap.exists)await ref.set({balance:0,email:user.email||'',phone:user.phoneNumber||'',name:user.displayName||'',miningStartedAt:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ ref.onSnapshot(s=>{userData=s.data()||{};render();});
+ ref.collection('history').orderBy('createdAt','desc').limit(10).onSnapshot(s=>{$('history').innerHTML=s.empty?'<li>Chưa có giao dịch</li>':s.docs.map(d=>{const h=d.data();return '<li>'+h.text+' <b class="gold">+'+h.amount+' ALA</b></li>';}).join('');});
+}
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+ $('loginBox').classList.toggle('hidden',!!user);
+ $('homeBox').classList.toggle('hidden',!user);
+ $('bottomNav').classList.toggle('hidden',!user);
+ $('topBalance').classList.toggle('hidden',!user);
+ if(user){
+  const name=user.displayName||user.email||user.phoneNumber;
+  $('userInfo').textContent='Xin chào '+name;
+  $('profileInfo').textContent=name;
+  $('myUid').textContent=user.uid;
+  $('displayName').value=user.displayName||'';
+  try{await loadUser(user);}catch(e){show('Lỗi Firestore: '+e.message,true);}
+ }
+});
 </script>
 </body>
 </html>
