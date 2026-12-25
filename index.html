@@ -1302,4 +1302,49 @@ document.body.appendChild(b);
 }
 setInterval(function(){buildMarket();buildLang();},1000);
 })();
+</script><script>
+(function(){
+function listings(){try{return JSON.parse(localStorage.getItem('alaListings')||'[]')}catch(e){return[]}}
+function buildStats(){
+var market=document.getElementById('alaMarket');
+if(!market||document.getElementById('alaStats'))return;
+var d=document.createElement('div');d.id='alaStats';
+d.style.cssText='background:#12122b;border:1px solid #f5c542;border-radius:16px;padding:16px;margin:12px 0;color:#fff;text-align:left';
+market.insertBefore(d,market.firstChild);
+var tools=document.createElement('div');tools.id='alaMarketTools';
+tools.style.cssText='display:flex;gap:8px;margin:10px 0';
+tools.innerHTML='<input id="alaSearch" placeholder="Tìm hàng, sạp..." style="flex:1;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #444;background:#0b0b1e;color:#fff">'
++'<select id="alaSort" style="width:auto;padding:12px;border-radius:10px"><option value="">Sắp xếp</option><option value="low">Giá thấp</option><option value="high">Giá cao</option><option value="new">Mới nhất</option></select>';
+d.after(tools);
+function render(){
+var items=listings();
+var stalls={};items.forEach(function(i){stalls[i.seller]=1});
+var totalValue=items.reduce(function(s,i){return s+Number(i.price||0)},0);
+var cats={};items.forEach(function(i){cats[i.cat]=(cats[i.cat]||0)+1});
+d.innerHTML='<h3 style="margin:0 0 10px">📊 Thống kê chợ ALA</h3>'
++'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
++'<div>Tổng sạp<br><b style="color:#f5c542;font-size:22px">'+Object.keys(stalls).length+'</b></div>'
++'<div>Tổng tin đăng<br><b style="color:#f5c542;font-size:22px">'+items.length+'</b></div>'
++'<div>Tổng giá trị hàng<br><b style="color:#f5c542;font-size:22px">'+totalValue.toLocaleString('vi-VN')+' ALA</b></div>'
++'<div>Giá trung bình<br><b style="color:#f5c542;font-size:22px">'+(items.length?Math.round(totalValue/items.length).toLocaleString('vi-VN'):0)+' ALA</b></div></div>'
++'<p style="color:#aaa;margin:12px 0 0">'+Object.keys(cats).map(function(c){return c+': '+cats[c]+' tin'}).join(' · ')+'</p>';
+var q=(document.getElementById('alaSearch').value||'').toLowerCase();
+var sort=document.getElementById('alaSort').value;
+var list=document.getElementById('alaMarketList');if(!list)return;
+var filtered=items.filter(function(i){return !q||(i.name+' '+i.seller+' '+i.cat).toLowerCase().indexOf(q)>-1});
+if(sort==='low')filtered.sort(function(a,b){return a.price-b.price});
+if(sort==='high')filtered.sort(function(a,b){return b.price-a.price});
+if(sort==='new')filtered.sort(function(a,b){return b.time-a.time});
+if(q||sort){
+list.innerHTML=filtered.length?filtered.map(function(i){
+return '<div style="background:#171737;border:1px solid #333;border-radius:14px;padding:14px;margin:10px 0;text-align:left"><b>'+i.name+'</b><br><span style="color:#aaa">'+i.cat+' · Sạp '+i.seller+'</span><br><b style="color:#f5c542">'+Number(i.price).toLocaleString('vi-VN')+' ALA</b><br><span style="color:#ddd">'+(i.desc||'')+'</span><br><span style="color:#aaa">Liên hệ: '+(i.contact||'')+'</span></div>';
+}).join(''):'<p style="color:#aaa;text-align:center">Không tìm thấy hàng phù hợp.</p>';
+}
+}
+document.getElementById('alaSearch').oninput=render;
+document.getElementById('alaSort').onchange=render;
+render();setInterval(render,3000);
+}
+setInterval(buildStats,1000);
+})();
 </script>
