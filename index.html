@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allsila Kag - ALA</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<style>
+body{font-family:sans-serif;background:#0f0f14;color:#fff;margin:0;padding:20px}
+.card{max-width:420px;margin:40px auto;background:#1a1a22;padding:24px;border-radius:16px}
+h1{text-align:center}.ala{color:#f5c542}
+input,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:0;box-sizing:border-box;font-size:16px}
+input{background:#262633;color:#fff}
+button{background:#f5c542;font-weight:bold;cursor:pointer}
+.google{background:#fff;color:#111}
+.hidden{display:none}#msg{color:#ff8a8a;text-align:center}
+.balance{font-size:36px;text-align:center;color:#f5c542;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="card" id="loginBox">
+<h1>Allsila Kag<br><span class="ala">ALA</span></h1>
+<button class="google" onclick="loginGoogle()">Đăng nhập bằng Google</button>
+<hr>
+<input id="email" type="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Mật khẩu">
+<button onclick="loginEmail()">Đăng nhập Email</button>
+<button onclick="registerEmail()">Tạo tài khoản Email</button>
+<hr>
+<input id="phone" placeholder="+849xxxxxxxx">
+<div id="recaptcha"></div>
+<button onclick="sendOTP()">Gửi mã OTP điện thoại</button>
+<input id="otp" placeholder="Nhập mã OTP">
+<button onclick="verifyOTP()">Xác nhận OTP</button>
+<p id="msg"></p>
+</div>
+<div class="card hidden" id="homeBox">
+<h1>Allsila Kag</h1>
+<p id="userInfo" style="text-align:center"></p>
+<div class="balance">0 ALA</div>
+<p style="text-align:center">Số dư token ALA của bạn</p>
+<button onclick="logout()">Đăng xuất</button>
+</div>
+<script>
+const firebaseConfig={apiKey:"AIzaSyCD9NNmcVFrCFDvFe029yVskHmzXqwGLO0",authDomain:"allsila-kag-ala.firebaseapp.com",projectId:"allsila-kag-ala",storageBucket:"allsila-kag-ala.firebasestorage.app",messagingSenderId:"67638397970",appId:"1:67638397970:web:4151575807ee88d2ac5ccb"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const msg=t=>document.getElementById('msg').textContent=t;
+function loginGoogle(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>msg(e.message));}
+function loginEmail(){auth.signInWithEmailAndPassword(email.value,pass.value).catch(e=>msg(e.message));}
+function registerEmail(){auth.createUserWithEmailAndPassword(email.value,pass.value).catch(e=>msg(e.message));}
+let confirmResult;
+function sendOTP(){window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha');auth.signInWithPhoneNumber(phone.value,window.recaptchaVerifier).then(r=>{confirmResult=r;msg('Đã gửi OTP');}).catch(e=>msg(e.message));}
+function verifyOTP(){confirmResult.confirm(otp.value).catch(e=>msg(e.message));}
+function logout(){auth.signOut();}
+auth.onAuthStateChanged(user=>{loginBox.classList.toggle('hidden',!!user);homeBox.classList.toggle('hidden',!user);if(user)userInfo.textContent='Xin chào '+(user.displayName||user.email||user.phoneNumber);});
+</script>
+</body>
+</html>
