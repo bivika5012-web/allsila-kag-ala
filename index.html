@@ -581,3 +581,67 @@ async function alaSavePhone(btn){run(btn,async()=>{
  show('Đã lưu số '+phone)})}
 new MutationObserver(alaPhoneBox).observe(document.body,{childList:true,subtree:true});
 </script>
+<script>
+const ALA_COINS=[['bitcoin','BTC'],['ethereum','ETH'],['binancecoin','BNB'],
+['solana','SOL'],['ripple','XRP'],['stellar','XLM'],['cardano','ADA'],['shiba-inu','SHIB']];
+let alaTimer=null;
+function alaPanel(){
+ let p=document.getElementById('alaPanel');
+ if(!p){p=document.createElement('div');p.id='alaPanel';
+ document.getElementById('alaCats').after(p)}
+ return p;
+}
+async function alaCrypto(){
+ const p=alaPanel();
+ p.innerHTML='<p>📊 Đang tải giá trực tiếp...</p>';
+ try{
+  const ids=ALA_COINS.map(c=>c[0]).join(',');
+  const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+ids);
+  const data=await r.json();
+  p.innerHTML='<h3>📊 Crypto trực tiếp</h3>'+ALA_COINS.map(([id,sym])=>{
+   const c=data.find(x=>x.id===id);if(!c)return'';
+   const ch=c.price_change_percentage_24h||0;
+   return `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #333"
+   onclick="alaCoinSet('${sym}',${c.current_price})">
+   <b>${sym}</b><span>$${c.current_price.toLocaleString()}</span>
+   <span style="color:${ch>=0?'#0f0':'#f44'}">${ch>=0?'▲':'▼'} ${ch.toFixed(2)}%</span></div>`}).join('')
+  +'<p style="opacity:.6;font-size:12px">Tự cập nhật 30 giây · Bấm vào coin để đặt cảnh báo giá</p>';
+ }catch(e){p.innerHTML='<p>Không tải được giá, kiểm tra mạng rồi bấm lại Crypto</p>'}
+}
+function alaCoinSet(sym,price){
+ const cur=localStorage.getItem('alert_'+sym)||'';
+ const v=prompt(sym+' đang $'+price+'\nNhập giá muốn cảnh báo (để trống là xóa):',cur);
+ if(v===null)return;
+ if(v)localStorage.setItem('alert_'+sym,v);else localStorage.removeItem('alert_'+sym);
+ show(v?'Đã đặt cảnh báo '+sym+' tại $'+v:'Đã xóa cảnh báo '+sym);
+}
+async function alaCatList(name){
+ const p=alaPanel();
+ p.innerHTML=`<h3>${name}</h3><p>Đang tải...</p>`;
+ const snap=await db.collection('products').where('category','==',name).limit(50).get();
+ const items=snap.docs.map(d=>d.data());
+ p.innerHTML=`<h3>${name}</h3>
+ <p style="opacity:.7">Tổng tin: ${items.length}</p>`
+ +(items.length?items.map(i=>`<div style="padding:10px 0;border-bottom:1px solid #333">
+ <b>${i.name}</b><br>${i.price} ALA · ${i.desc||''}</div>`).join('')
+ :'<p>Chưa có tin nào trong danh mục này</p>')
+ +`<h4>Đăng tin / thiết lập thủ công</h4>
+ <input id="alaPName" placeholder="Tên sản phẩm / dịch vụ">
+ <input id="alaPPrice" type="number" placeholder="Giá ALA">
+ <input id="alaPDesc" placeholder="Mô tả">
+ <button class="btn" onclick="alaPostCat('${name}',this)">Đăng vào ${name}</button>`;
+}
+async function alaPostCat(name,btn){run(btn,async()=>{
+ if(!alaPName.value||!alaPPrice.value)throw new Error('Nhập tên và giá');
+ await db.collection('products').add({name:alaPName.value,
+ price:+alaPPrice.value,desc:alaPDesc.value,category:name,
+ seller:auth.currentUser.uid,createdAt:Date.now()});
+ show('Đã đăng vào '+name);alaCatList(name)})}
+alaPickCat=function(name){
+ clearInterval(alaTimer);
+ if(!name){alaPanel().innerHTML='';return}
+ if(name==='Dữ liệu Crypto'){alaCrypto();
+ alaTimer=setInterval(alaCrypto,30000)}
+ else alaCatList(name);
+};
+</script>
