@@ -1571,4 +1571,321 @@ alaRenderCoins();alert('Đã thêm '+symbol+' vào danh sách');
 if(document.getElementById('alaSecCrypto')&&!document.getElementById('alaMyCoins'))alaRenderCoins();
 },500);
 setInterval(alaRenderCoins,60000);
-</script>
+</script><style>
+#alaApp{background:linear-gradient(160deg,#1a0533,#2d0a5e 55%,#12042b);color:#fff;font-family:sans-serif;border-radius:20px;margin:10px;padding:14px;border:1px solid #f5c542}
+#alaApp h2{color:#f5c542;margin:10px 0 6px}
+#alaTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+#alaTabs button{padding:12px 4px;border-radius:14px;border:1px solid #f5c542;background:rgba(255,255,255,.06);color:#fff;font-weight:bold}
+#alaTabs button.on{background:linear-gradient(90deg,#f5c542,#ffdf8e);color:#2d0a5e}
+.alaPage{display:none}.alaPage.on{display:block}
+.alaGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.alaCard{background:rgba(255,255,255,.07);border:1px solid rgba(245,197,66,.5);border-radius:16px;padding:12px}
+.alaCard img{width:100%;border-radius:12px}.alaCard b{color:#ffdf8e}
+#alaApp input,#alaApp select,#alaApp textarea{width:100%;padding:13px;border-radius:12px;margin:6px 0;box-sizing:border-box;border:1px solid #7b5cc9;background:#1e0845;color:#fff}
+.alaBtn{width:100%;padding:13px;border-radius:12px;border:0;background:linear-gradient(90deg,#f5c542,#ffdf8e);color:#2d0a5e;font-weight:bold;margin:6px 0}
+.alaBtn2{background:linear-gradient(90deg,#7b2ff7,#b388ff);color:#fff}
+.alaRow{padding:11px;border:1px solid rgba(245,197,66,.4);border-radius:12px;margin:6px 0;background:rgba(255,255,255,.05)}
+.alaBal{font-size:30px;color:#f5c542;font-weight:bold}
+.alaEmpty{text-align:center;color:#cbb8ff;padding:24px 0}
+.alaTF{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:8px 0}
+.alaTF button{padding:9px 2px;border-radius:10px;border:1px solid #7b5cc9;background:#1e0845;color:#fff}
+.alaTF button.on{background:#f5c542;color:#2d0a5e;font-weight:bold}
+.alaBook{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px}
+.up{color:#2e9e4f}.down{color:#e5484d}
+</style>
+<div id="alaApp">
+<h2>▲ ALA</h2>
+<div>Số dư ALA</div><div class="alaBal" id="alaTopBal">...</div>
+<div id="alaMine" style="color:#ffdf8e"></div>
+<div id="alaTabs">
+<button data-p="alaShop" class="on">🛒 Chợ</button>
+<button data-p="alaCrypto">🪙 Crypto</button>
+<button data-p="alaWallet">👛 Ví ALA</button>
+<button data-p="alaPi">π Ví Pi</button>
+</div>
+
+<div id="alaShop" class="alaPage on">
+<h2>Trung tâm mua sắm</h2>
+<div class="alaGrid" id="alaCats"></div>
+<div id="alaProducts"></div>
+<h2>Đăng bán lên kệ</h2>
+<input id="alaSellName" placeholder="Tên sản phẩm *">
+<select id="alaSellCat">
+<option>📱 Điện tử</option><option>👕 Thời trang</option>
+<option>🍜 Ăn uống</option><option>🏠 Gia dụng</option>
+<option>🎮 Game</option><option>💄 Làm đẹp</option><option>📦 Khác</option>
+</select>
+<input id="alaSellPriceALA" type="number" placeholder="Giá ALA">
+<input id="alaSellPricePi" type="number" placeholder="Giá Pi">
+<input id="alaSellQty" type="number" placeholder="Số lượng *">
+<input id="alaSellSeller" placeholder="Tên người bán">
+<textarea id="alaSellDesc" placeholder="Mô tả sản phẩm"></textarea>
+<label>Ảnh sản phẩm</label>
+<input id="alaSellImg" type="file" accept="image/*">
+<button class="alaBtn" id="alaSellBtn">Đăng lên kệ</button>
+</div>
+
+<div id="alaCrypto" class="alaPage">
+<h2>Crypto</h2>
+<input id="alaCoinQ" placeholder="Tìm token: BTC, ETH, SOL...">
+<div id="alaCoinRs"></div>
+<h2>Danh sách theo dõi</h2>
+<div id="alaMyCoins"></div>
+<div id="alaPairHead"></div>
+<div class="alaTF" id="alaTF">
+<button data-tf="1m">1m</button><button data-tf="15m">15m</button>
+<button data-tf="1h" class="on">1H</button><button data-tf="4h">4H</button>
+<button data-tf="1d">1D</button><button data-tf="1w">1W</button>
+</div>
+<canvas id="alaChart" width="680" height="440" style="width:100%;background:#0b0221;border-radius:14px"></canvas>
+<div id="alaIndicators" class="alaRow"></div>
+<h2>Sổ lệnh</h2>
+<div class="alaBook">
+<div><b class="down">Bán (Ask)</b><div id="alaAsks"></div></div>
+<div><b class="up">Mua (Bid)</b><div id="alaBids"></div></div>
+</div>
+<h2>Giao dịch gần đây</h2>
+<div id="alaTrades"></div>
+<h2>Chi tiết token</h2>
+<div id="alaCoinDetail"><div class="alaEmpty">Bấm vào 1 token đã thêm để xem chi tiết</div></div>
+</div>
+
+<div id="alaWallet" class="alaPage">
+<h2>Ví ALA</h2>
+<div class="alaBal" id="alaWalBal">...</div>
+<div id="alaWalMine"></div>
+<h2>Swap ALA sang token</h2>
+<select id="alaSwapToken"></select>
+<input id="alaSwapAmt" type="number" placeholder="Số ALA muốn swap">
+<button class="alaBtn" id="alaSwapBtn">Swap</button>
+<h2>Chuyển ALA</h2>
+<input id="alaSendTo" placeholder="Tên / địa chỉ người nhận">
+<input id="alaSendAmt" type="number" placeholder="Số ALA">
+<button class="alaBtn" id="alaSendBtn">Chuyển ALA</button>
+<h2>Lịch sử giao dịch ALA</h2>
+<div id="alaHistory"></div>
+</div>
+
+<div id="alaPi" class="alaPage">
+<h2>Ví Pi</h2>
+<input id="alaPiAddr" placeholder="Dán địa chỉ ví Pi (G...)">
+<button class="alaBtn" id="alaPiBalBtn">Xem số dư Pi</button>
+<div class="alaBal" id="alaPiBal"></div>
+<h2>Chuyển / thanh toán Pi</h2>
+<input id="alaPiName" placeholder="Tên hàng / người nhận">
+<input id="alaPiAmt" type="number" placeholder="Số Pi">
+<button class="alaBtn alaBtn2" id="alaPiPayBtn">Thanh toán bằng Pi</button>
+<h2>Swap Pi sang token đã thêm</h2>
+<select id="alaPiSwapToken"></select>
+<input id="alaPiSwapAmt" type="number" placeholder="Số Pi muốn swap">
+<button class="alaBtn alaBtn2" id="alaPiSwapBtn">Swap Pi</button>
+<h2>Lịch sử giao dịch Pi</h2>
+<div id="alaPiHistory"></div>
+</div>
+</div>
+
+<script>
+/* ALA APP - CHO TRONG, CRYPTO KIEU SAN */
+document.querySelectorAll('#alaApp').forEach(function(e,i,all){
+if(i<all.length-1)e.remove();});
+['alaSecCrypto','alaSecPi','alaSecBuy','alaFab','alaPanel'].forEach(function(id){
+var e=document.getElementById(id);if(e)e.style.display='none';});
+function alaLS(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+function alaSave(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function alaCoins(){return alaLS('alaCoins',[]);}
+function alaListings(){return alaLS('alaListings',[]);}
+function alaFmt(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:8});}
+function alaBal(){
+var m=document.body.innerText.match(/([\d]+\.[\d]+)\s*ALA/);
+return (m?parseFloat(m[1]):alaLS('alaBal',0))-alaLS('alaSpent',0);
+}
+function alaShowBal(){
+var b=alaBal().toFixed(4)+' ALA';
+document.getElementById('alaTopBal').textContent=b;
+document.getElementById('alaWalBal').textContent=b;
+}
+setInterval(alaShowBal,1000);alaShowBal();
+var alaStart=Date.now();
+setInterval(function(){
+var s=Math.floor((Date.now()-alaStart)/1000);
+var t='⛏ Đang khai thác: +'+(s*0.0001).toFixed(4)+' ALA ('+s+' giây)';
+document.getElementById('alaMine').textContent=t;
+document.getElementById('alaWalMine').textContent=t;
+},1000);
+document.querySelectorAll('#alaTabs button').forEach(function(b){
+b.onclick=function(){
+document.querySelectorAll('#alaTabs button').forEach(function(x){x.classList.remove('on');});
+document.querySelectorAll('.alaPage').forEach(function(x){x.classList.remove('on');});
+b.classList.add('on');
+document.getElementById(b.dataset.p).classList.add('on');
+if(b.dataset.p==='alaCrypto')alaRenderCoins();
+if(b.dataset.p==='alaShop')alaRenderShop();
+alaFillSwap();alaRenderHistory();
+};});
+/* ===== CHO: TRONG, CHI HIEN HANG DANG ===== */
+var alaCatsList=['Tất cả','📱 Điện tử','👕 Thời trang','🍜 Ăn uống','🏠 Gia dụng','🎮 Game','💄 Làm đẹp','📦 Khác'];
+var alaCurCat='Tất cả';
+function alaRenderShop(){
+var catBox=document.getElementById('alaCats');catBox.innerHTML='';
+alaCatsList.forEach(function(cat){
+var n=alaListings().filter(function(p){return cat==='Tất cả'||p.cat===cat;}).length;
+var d=document.createElement('div');d.className='alaCard';
+d.innerHTML='<b>'+cat+'</b><br>'+n+' sản phẩm';
+if(cat===alaCurCat)d.style.borderColor='#fff';
+d.onclick=function(){alaCurCat=cat;alaRenderShop();};
+catBox.appendChild(d);
+});
+var box=document.getElementById('alaProducts');box.innerHTML='';
+var items=alaListings().map(function(p,i){p._i=i;return p;})
+.filter(function(p){return alaCurCat==='Tất cả'||p.cat===alaCurCat;});
+if(!items.length){
+box.innerHTML='<div class="alaEmpty">Chưa có sản phẩm nào trên kệ.<br>Đăng bán ở form bên dưới để hiển thị tại đây.</div>';
+return;}
+var grid=document.createElement('div');grid.className='alaGrid';
+items.forEach(function(p){
+var d=document.createElement('div');d.className='alaCard';
+d.innerHTML=(p.img?'<img src="'+p.img+'">':'')+'<b>'+p.name+'</b><br>'+
+(p.priceALA?'Giá: '+p.priceALA+' ALA<br>':'')+
+(p.pricePi?'Giá: '+p.pricePi+' Pi<br>':'')+
+'Số lượng còn: '+p.qty+'<br>Danh mục: '+p.cat+'<br>'+
+(p.seller?'Người bán: '+p.seller+'<br>':'')+
+(p.desc?p.desc+'<br>':'')+'Đăng lúc: '+p.time;
+if(p.priceALA){var b1=document.createElement('button');
+b1.className='alaBtn';b1.textContent='Mua bằng ALA';
+b1.onclick=function(){alaBuy(p._i,'ALA');};d.appendChild(b1);}
+if(p.pricePi){var b2=document.createElement('button');
+b2.className='alaBtn alaBtn2';b2.textContent='Mua bằng Pi';
+b2.onclick=function(){alaBuy(p._i,'Pi');};d.appendChild(b2);}
+grid.appendChild(d);
+});
+box.appendChild(grid);
+}
+var alaSellImgData='';
+document.getElementById('alaSellImg').onchange=function(){
+var file=this.files[0];if(!file)return;
+var img=new Image();
+img.onload=function(){
+var c=document.createElement('canvas'),s=Math.min(1,800/img.width);
+c.width=img.width*s;c.height=img.height*s;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+alaSellImgData=c.toDataURL('image/jpeg',0.7);alert('Đã gắn ảnh sản phẩm');};
+img.src=URL.createObjectURL(file);
+};
+document.getElementById('alaSellBtn').onclick=function(){
+var name=document.getElementById('alaSellName').value.trim();
+var qty=parseInt(document.getElementById('alaSellQty').value||0);
+var priceALA=parseFloat(document.getElementById('alaSellPriceALA').value||0);
+var pricePi=parseFloat(document.getElementById('alaSellPricePi').value||0);
+if(!name)return alert('Nhập tên sản phẩm');
+if(qty<=0)return alert('Nhập số lượng');
+if(priceALA<=0&&pricePi<=0)return alert('Nhập giá ALA hoặc giá Pi');
+var list=alaListings();
+list.unshift({name:name,cat:document.getElementById('alaSellCat').value,
+priceALA:priceALA,pricePi:pricePi,qty:qty,
+seller:document.getElementById('alaSellSeller').value.trim(),
+desc:document.getElementById('alaSellDesc').value.trim(),
+img:alaSellImgData,time:new Date().toLocaleString('vi-VN')});
+alaSave('alaListings',list);alaSellImgData='';alaCurCat='Tất cả';
+alaRenderShop();alert('Đã đăng lên kệ: '+name);
+};
+function alaBuy(i,unit){
+var list=alaListings(),p=list[i];if(!p||p.qty<=0)return alert('Hết hàng');
+function done(){p.qty-=1;if(p.qty<=0)list.splice(i,1);
+alaSave('alaListings',list);alaRenderShop();}
+if(unit==='ALA'){
+if(alaBal()<p.priceALA)return alert('Không đủ ALA: có '+alaBal().toFixed(4));
+alaSave('alaSpent',alaLS('alaSpent',0)+p.priceALA);
+alaAddHistory('Mua hàng',p.name+' x1',p.priceALA,'ALA');
+alaShowBal();done();alert('Đã mua '+p.name);
+}else alaPayPi(p.name,p.pricePi,done);
+}
+/* ===== LICH SU, PI, SWAP ===== */
+function alaAddHistory(type,name,amt,unit){
+var h=alaLS('alaHistory',[]);
+h.unshift({time:new Date().toLocaleString('vi-VN'),type:type,name:name,amt:amt,unit:unit});
+alaSave('alaHistory',h);alaRenderHistory();
+}
+function alaRenderHistory(){
+var h=alaLS('alaHistory',[]);
+function row(x){return '<div class="alaRow">'+x.time+'<br><b>'+x.type+'</b>: '+x.name+'<br>Số lượng: '+x.amt+' '+x.unit+'</div>';}
+document.getElementById('alaHistory').innerHTML=
+h.filter(function(x){return x.unit==='ALA';}).map(row).join('')||'<div class="alaEmpty">Chưa có giao dịch</div>';
+document.getElementById('alaPiHistory').innerHTML=
+h.filter(function(x){return x.unit==='Pi';}).map(row).join('')||'<div class="alaEmpty">Chưa có giao dịch</div>';
+}
+function alaPayPi(name,amt,done){
+if(amt<=0)return alert('Nhập số Pi');
+if(!(window.Pi&&Pi.createPayment))return alert('Mở trong Pi Browser mới thanh toán Pi được');
+Pi.createPayment({amount:amt,memo:'Mua: '+name,metadata:{type:'buy',name:name}},
+{onReadyForServerApproval:function(id){alert('Đã tạo thanh toán Pi: '+id);},
+onReadyForServerCompletion:function(id,tx){
+alaAddHistory('Mua hàng',name+' x1',amt,'Pi');if(done)done();
+alert('Thanh toán Pi xong');},
+onCancel:function(){alert('Đã hủy');},
+onError:function(e){alert('Lỗi Pi: '+e);}});
+}
+document.getElementById('alaSendBtn').onclick=function(){
+var amt=parseFloat(document.getElementById('alaSendAmt').value||0);
+var to=document.getElementById('alaSendTo').value||'Người nhận';
+if(amt<=0||alaBal()<amt)return alert('Không đủ ALA');
+alaSave('alaSpent',alaLS('alaSpent',0)+amt);
+alaAddHistory('Chuyển ALA',to,amt,'ALA');alaShowBal();alert('Đã chuyển '+amt+' ALA');};
+document.getElementById('alaPiPayBtn').onclick=function(){
+alaPayPi(document.getElementById('alaPiName').value||'Sản phẩm',
+parseFloat(document.getElementById('alaPiAmt').value||0));};
+document.getElementById('alaPiBalBtn').onclick=function(){
+var a=document.getElementById('alaPiAddr').value.trim();if(!a)return;
+var el=document.getElementById('alaPiBal');el.textContent='Đang tra...';
+fetch('https://api.mainnet.minepi.com/accounts/'+a)
+.then(function(r){return r.json();})
+.then(function(d){
+var b=(d.balances||[]).find(function(x){return x.asset_type==='native';});
+el.textContent=b?parseFloat(b.balance).toFixed(4)+' Pi':'Ví chưa kích hoạt';
+}).catch(function(){el.textContent='Không tra được ví';});
+};
+function alaFillSwap(){
+var opts=alaCoins().map(function(c){
+return '<option value="'+c.id+'">'+c.name+' ('+c.symbol+')</option>';}).join('')
+||'<option value="">Chưa thêm token nào</option>';
+document.getElementById('alaSwapToken').innerHTML=opts;
+document.getElementById('alaPiSwapToken').innerHTML=opts;
+}
+function alaSwap(fromUnit,selId,amtId){
+var id=document.getElementById(selId).value;
+var amt=parseFloat(document.getElementById(amtId).value||0);
+if(!id)return alert('Qua Crypto thêm token trước');
+if(amt<=0)return alert('Nhập số lượng');
+if(fromUnit==='ALA'&&alaBal()<amt)return alert('Không đủ ALA');
+fetch('https://api.coingecko.com/api/v3/simple/price?ids='+id+'&vs_currencies=usd')
+.then(function(r){return r.json();})
+.then(function(d){
+var price=d[id].usd,got=(amt/price).toFixed(6);
+if(fromUnit==='ALA'){alaSave('alaSpent',alaLS('alaSpent',0)+amt);alaShowBal();}
+alaAddHistory('Swap sang '+id.toUpperCase(),'Nhận '+got+' token',amt,fromUnit);
+alert('Swap '+amt+' '+fromUnit+' ≈ '+got+' token (giá thật $'+price+')');
+}).catch(function(){alert('Lỗi mạng');});
+}
+document.getElementById('alaSwapBtn').onclick=function(){alaSwap('ALA','alaSwapToken','alaSwapAmt');};
+document.getElementById('alaPiSwapBtn').onclick=function(){alaSwap('Pi','alaPiSwapToken','alaPiSwapAmt');};
+/* ===== CRYPTO KIEU SAN ===== */
+var alaQ=document.getElementById('alaCoinQ'),alaRs=document.getElementById('alaCoinRs');
+alaQ.oninput=function(){
+var q=alaQ.value.trim();
+if(!q){alaRs.innerHTML='';return;}
+fetch('https://api.coingecko.com/api/v3/search?query='+encodeURIComponent(q))
+.then(function(r){return r.json();})
+.then(function(d){
+if(alaQ.value.trim()!==q)return;
+alaRs.innerHTML='';
+d.coins.slice(0,8).forEach(function(c){
+var row=document.createElement('div');row.className='alaRow';
+row.innerHTML='<img src="'+c.thumb+'" width="24"> <b>'+c.name+'</b> ('+c.symbol.toUpperCase()+') '+
+(c.market_cap_rank?'#'+c.market_cap_rank:'');
+var btn=document.createElement('button');btn.textContent='➕ Thêm';
+btn.onclick=function(){
+var l=alaCoins();
+if(!l.find(function(x){return x.id===c.id;})){
+l.push({id:c.id,name:c.name,symbol:c.symbol.toUpperCase()});
+alaSave('alaCoins',l);}
+alaQ.value='';alaRs.innerHTML='';
+alaRenderCoins();alaFillSwap();alaOpenCoin(c.id,c.symbol
