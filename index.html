@@ -143,4 +143,41 @@ window.checkout=async()=>{
 }
 </script>
 </body>
-</html>
+</html><style>
+*{box-sizing:border-box}
+body{
+  margin:0;color:#fff;font-family:Arial,sans-serif;
+  background:
+    radial-gradient(circle at 85% 0%, #7c3aed 0%, transparent 45%),
+    radial-gradient(circle at 0% 90%, #4c1d95 0%, transparent 50%),
+    linear-gradient(160deg,#2a005e 0%,#160033 55%,#0d001f 100%);
+  min-height:100vh;overflow-x:hidden;position:relative;
+}
+/* Song vang uon luon giong anh */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 90% 35% at 110% 15%, transparent 58%, #f5b301 59%, #ffe27a 60%, transparent 62%),
+    radial-gradient(ellipse 90% 35% at -10% 85%, transparent 58%, #b8860b 59%, #f5b301 60%, transparent 62%);
+  opacity:.55;
+}
+/* Dong xu vang bay */
+body::after{
+  content:"🪙  👑        🪙";position:fixed;top:70px;right:10px;
+  font-size:34px;opacity:.9;pointer-events:none;z-index:0;
+  filter:drop-shadow(0 0 12px #f5b301);
+}
+.card{
+  position:relative;z-index:1;
+  background:linear-gradient(145deg,rgba(91,33,182,.85),rgba(26,0,64,.92));
+  border:1px solid rgba(245,179,1,.45);border-radius:22px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15);
+  backdrop-filter:blur(8px);
+}
+.gold{
+  background:linear-gradient(135deg,#fff3b0,#ffe27a 30%,#f5b301 65%,#b8860b);
+  color:#2a1500;font-weight:900;border:none;border-radius:16px;
+  box-shadow:0 0 25px rgba(245,179,1,.55), inset 0 2px 0 #fff8;
+}
+input{color:#000;border:none;outline:none}
+</style>
