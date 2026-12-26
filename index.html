@@ -2812,4 +2812,57 @@ lastY=y;apply();
 },{passive:true});
 setInterval(apply,120);
 })();
+</script><style>
+body div,body section,body main{background-color:transparent !important}
+body{background:
+linear-gradient(rgba(26,3,64,.55),rgba(18,4,43,.68)),
+url('ala-bg.jpg') center center / cover no-repeat fixed,
+linear-gradient(165deg,#3b0a7a,#1a0340 50%,#4a0e96) !important}
+.alaCoin,#alaWaves{display:none !important}
+</style>
+<script>
+/* ALA CHOT CUOI - HET GIAT */
+(function(){
+var test=new Image();
+test.onerror=function(){
+setTimeout(function(){
+alert('Chưa có ảnh ala-bg.jpg trong repo. Vào GitHub bấm Add file, Upload files, tải ảnh mẫu lên, tên đúng ala-bg.jpg rồi Commit.');
+},800);
+};
+test.src='ala-bg.jpg';
+var lastY=0,hidden=false;
+function bars(){
+var nav=null,head=null,bestN=9999,bestH=9999;
+document.querySelectorAll('div,nav,footer,header').forEach(function(e){
+var t=e.textContent||'';
+if(t.includes('Trang chủ')&&t.includes('Tùy chọn')&&t.length<bestN){
+bestN=t.length;nav=e;}
+if(t.includes('ALA')&&(t.includes('Allsila')||t.includes('Kag'))&&
+!t.includes('Trang chủ')&&t.length<bestH&&t.length>10){
+bestH=t.length;head=e;}
+});
+return{nav:nav,head:head};
+}
+function apply(){
+var b=bars();
+if(b.head){
+b.head.style.setProperty('transition','transform .35s ease','important');
+b.head.style.setProperty('transform',
+hidden?'translate(-50%,-115%)':'translate(-50%,0)','important');}
+if(b.nav){
+b.nav.style.setProperty('transition','transform .35s ease','important');
+b.nav.style.setProperty('transform',
+hidden?'translate(-50%,115%)':'translate(-50%,0)','important');}
+}
+function onScroll(y){
+if(y>lastY+10&&y>90)hidden=true;
+else if(y<lastY-10)hidden=false;
+lastY=y;apply();
+}
+document.body.addEventListener('scroll',function(){
+onScroll(document.body.scrollTop);},{passive:true});
+window.addEventListener('scroll',function(){
+onScroll(window.scrollY);},{passive:true});
+setInterval(apply,50);
+})();
 </script>
