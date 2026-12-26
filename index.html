@@ -2705,4 +2705,111 @@ alert('⛏ Hết phiên đào 24 giờ, bấm đào lại đi');
 },60000);
 applyProf();applySet();
 })();
+</script><style>
+*{box-sizing:border-box}
+html{background:#0b0221 !important}
+body{max-width:480px !important;margin:0 auto !important;
+height:100dvh !important;overflow-y:auto !important;overflow-x:hidden !important;
+position:relative !important;
+box-shadow:0 0 0 1px rgba(245,197,66,.55),0 0 45px rgba(124,58,237,.65) !important;
+background:
+radial-gradient(circle at 88% 14%,rgba(245,197,66,.28) 0 30px,transparent 31px),
+radial-gradient(circle at 8% 34%,rgba(245,197,66,.20) 0 22px,transparent 23px),
+radial-gradient(circle at 92% 62%,rgba(245,197,66,.18) 0 26px,transparent 27px),
+radial-gradient(circle at 10% 84%,rgba(245,197,66,.24) 0 34px,transparent 35px),
+radial-gradient(ellipse 90% 42% at 110% 4%,rgba(124,58,237,.8),transparent 60%),
+radial-gradient(ellipse 85% 38% at -12% 96%,rgba(245,197,66,.32),transparent 60%),
+linear-gradient(165deg,#2e0666,#1a0340 45%,#3b0a7a 75%,#12042b) !important;
+background-attachment:fixed !important;
+padding-top:118px !important;padding-bottom:92px !important}
+.alaCoin{animation:none !important;position:fixed !important;
+z-index:0 !important;pointer-events:none !important;opacity:.9}
+#alaWaves{position:fixed !important;inset:0 !important;
+max-width:480px !important;margin:0 auto !important;
+z-index:0 !important;pointer-events:none !important}
+body>*{position:relative;z-index:1}
+img,canvas,video{max-width:100% !important}
+input,select,textarea,button{max-width:100%}
+::-webkit-scrollbar{width:0;height:0}
+</style>
+<script>
+/* ALA KHUNG APP CHUYEN NGHIEP */
+setInterval(function(){
+var nav=null,head=null,bestN=9999,bestH=9999;
+document.querySelectorAll('div,nav,footer,header').forEach(function(e){
+var t=e.textContent||'';
+if(t.includes('Trang chủ')&&t.includes('Tùy chọn')&&
+t.length<bestN){bestN=t.length;nav=e;}
+if(t.includes('ALA')&&(t.includes('Allsila')||t.includes('Kag'))&&
+!t.includes('Trang chủ')&&t.length<bestH&&t.length>10){
+bestH=t.length;head=e;}
+});
+function frameFix(e,pos){
+if(!e)return;
+e.style.setProperty('position','fixed','important');
+e.style.setProperty(pos,'0','important');
+e.style.setProperty('left','50%','important');
+e.style.setProperty('transform','translateX(-50%)','important');
+e.style.setProperty('width','100%','important');
+e.style.setProperty('max-width','480px','important');
+e.style.setProperty('z-index','999','important');
+e.style.setProperty('background',
+'linear-gradient(165deg,rgba(46,6,102,.97),rgba(18,4,43,.97))','important');
+e.style.setProperty('backdrop-filter','blur(8px)','important');
+}
+frameFix(nav,'bottom');
+if(nav)nav.style.setProperty('border-top','1px solid rgba(245,197,66,.6)','important');
+frameFix(head,'top');
+if(head)head.style.setProperty('border-bottom','1px solid rgba(245,197,66,.6)','important');
+document.querySelectorAll('.alaCoin').forEach(function(e){
+e.style.setProperty('animation','none','important');
+e.style.setProperty('display','block','important');
+});
+},300);
+</script><style>
+body{background:
+linear-gradient(rgba(18,4,43,.72),rgba(18,4,43,.82)),
+url('ala-bg.jpg') center center / cover no-repeat fixed !important}
+.alaCoin,#alaWaves{display:none !important}
+</style>
+<script>
+/* ALA THANH TRON KHI VUOT - KIEU OKX */
+(function(){
+var lastY=0,hidden=false;
+function bars(){
+var nav=null,head=null,bestN=9999,bestH=9999;
+document.querySelectorAll('div,nav,footer,header').forEach(function(e){
+var t=e.textContent||'';
+if(t.includes('Trang chủ')&&t.includes('Tùy chọn')&&t.length<bestN){
+bestN=t.length;nav=e;}
+if(t.includes('ALA')&&(t.includes('Allsila')||t.includes('Kag'))&&
+!t.includes('Trang chủ')&&t.length<bestH&&t.length>10){
+bestH=t.length;head=e;}
+});
+return{nav:nav,head:head};
+}
+function apply(){
+var b=bars();
+[b.head,b.nav].forEach(function(e){
+if(e)e.style.setProperty('transition','transform .35s ease','important');
+});
+if(b.head)b.head.style.setProperty('transform',
+hidden?'translate(-50%,-115%)':'translate(-50%,0)','important');
+if(b.nav)b.nav.style.setProperty('transform',
+hidden?'translate(-50%,115%)':'translate(-50%,0)','important');
+}
+document.body.addEventListener('scroll',function(){
+var y=document.body.scrollTop;
+if(y>lastY+8&&y>80)hidden=true;
+else if(y<lastY-8)hidden=false;
+lastY=y;apply();
+},{passive:true});
+window.addEventListener('scroll',function(){
+var y=window.scrollY;
+if(y>lastY+8&&y>80)hidden=true;
+else if(y<lastY-8)hidden=false;
+lastY=y;apply();
+},{passive:true});
+setInterval(apply,120);
+})();
 </script>
