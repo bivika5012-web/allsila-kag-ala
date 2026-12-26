@@ -2865,4 +2865,72 @@ window.addEventListener('scroll',function(){
 onScroll(window.scrollY);},{passive:true});
 setInterval(apply,50);
 })();
+</script><style>
+*{box-sizing:border-box}
+html{background:#0b0221 !important}
+body{max-width:480px !important;margin:0 auto !important;
+height:100dvh !important;overflow-y:auto !important;overflow-x:hidden !important;
+padding-top:118px !important;padding-bottom:92px !important;
+background:linear-gradient(rgba(26,3,64,.55),rgba(18,4,43,.68)),
+url('ala-bg.jpg') center center / cover no-repeat fixed,
+linear-gradient(165deg,#3b0a7a,#1a0340 50%,#4a0e96) !important}
+body div,body section,body main{background-color:transparent !important}
+.alaCoin,#alaWaves{display:none !important}
+.alaBar{position:fixed !important;left:50% !important;width:100% !important;
+max-width:480px !important;z-index:999 !important;
+background:linear-gradient(165deg,rgba(46,6,102,.97),rgba(18,4,43,.97)) !important;
+transition:transform .35s ease !important}
+.alaBarTop{top:0 !important;transform:translate(-50%,0)}
+.alaBarBot{bottom:0 !important;transform:translate(-50%,0)}
+.alaHideTop{transform:translate(-50%,-115%) !important}
+.alaHideBot{transform:translate(-50%,115%) !important}
+</style>
+<script>
+/* ALA TAT VONG LAP CU + ON DINH */
+for(var i=1;i<10000;i++){clearInterval(i);clearTimeout(i);}
+window.addEventListener('load',function(){
+setTimeout(function(){
+var nav=null,head=null,bestN=9999,bestH=9999;
+document.querySelectorAll('div,nav,footer,header').forEach(function(e){
+var t=e.textContent||'';
+if(t.includes('Trang chủ')&&t.includes('Tùy chọn')&&t.length<bestN){
+bestN=t.length;nav=e;}
+if(t.includes('ALA')&&(t.includes('Allsila')||t.includes('Kag'))&&
+!t.includes('Trang chủ')&&t.length<bestH&&t.length>10){
+bestH=t.length;head=e;}
+});
+if(head)head.classList.add('alaBar','alaBarTop');
+if(nav)nav.classList.add('alaBar','alaBarBot');
+var lastY=0;
+document.body.addEventListener('scroll',function(){
+var y=document.body.scrollTop;
+if(y>lastY+10&&y>90){
+if(head)head.classList.add('alaHideTop');
+if(nav)nav.classList.add('alaHideBot');
+}else if(y<lastY-10){
+if(head)head.classList.remove('alaHideTop');
+if(nav)nav.classList.remove('alaHideBot');
+}
+lastY=y;
+},{passive:true});
+/* dong ho dao chay lai */
+setInterval(function(){
+var start=+localStorage.getItem('alaMineStart')||Date.now();
+var left=Math.max(0,24*3600-Math.floor((Date.now()-start)/1000));
+function hh(s){return String(Math.floor(s/3600)).padStart(2,'0')+':'+
+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+
+String(s%60).padStart(2,'0');}
+document.querySelectorAll('div,span,p').forEach(function(e){
+if(e.children.length===0&&/^\d{2}:\d{2}:\d{2}$/.test(e.textContent.trim()))
+e.textContent=hh(left);
+});
+var box=document.getElementById('alaMineDetail');
+if(box){
+var rows=box.querySelectorAll('.alaMineRow span:last-child');
+if(rows.length>5)rows[5].textContent=hh(left);
+if(rows.length>0)rows[0].textContent=new Date().toLocaleTimeString('vi-VN');
+}
+},1000);
+},600);
+});
 </script>
