@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#2a0066"/>
+<stop offset=".5" stop-color="#12002e"/>
+<stop offset="1" stop-color="#3b0080"/>
+</linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff2b0"/>
+<stop offset=".5" stop-color="#f5c542"/>
+<stop offset="1" stop-color="#b8860b"/>
+</linearGradient>
+</defs>
+<rect width="1080" height="1920" fill="url(#bg)"/>
+<path d="M-100 1500 Q540 1050 1180 1500" stroke="url(#gold)" stroke-width="14" fill="none" opacity=".7"/>
+<path d="M-100 350 Q540 750 1180 250" stroke="url(#gold)" stroke-width="10" fill="none" opacity=".5"/>
+<circle cx="900" cy="420" r="180" fill="none" stroke="url(#gold)" stroke-width="6" opacity=".6"/>
+<text x="540" y="330" font-size="300" font-family="Georgia" fill="url(#gold)" text-anchor="middle">A</text>
+<text x="540" y="500" font-size="150" letter-spacing="40" font-family="Georgia" fill="#ffffff" text-anchor="middle">ALA</text>
+<line x1="300" y1="560" x2="780" y2="560" stroke="url(#gold)" stroke-width="4"/>
+<g font-family="Georgia" fill="#7a5200" text-anchor="middle">
+<circle cx="140" cy="950" r="95" fill="url(#gold)"/>
+<text x="140" y="995" font-size="110">A</text>
+<circle cx="950" cy="700" r="85" fill="url(#gold)"/>
+<text x="950" y="740" font-size="95">A</text>
+<circle cx="180" cy="1700" r="110" fill="url(#gold)"/>
+<text x="180" y="1750" font-size="120">A</text>
+<circle cx="330" cy="1780" r="80" fill="url(#gold)"/>
+<text x="330" y="1820" font-size="90">A</text>
+</g>
+<text x="880" y="560" font-size="90">👑</text>
+<text x="900" y="1550" font-size="150">🎁</text>
+<g fill="#ffd700" opacity=".8">
+<circle cx="220" cy="650" r="6"/><circle cx="820" cy="1050" r="7"/>
+<circle cx="350" cy="1250" r="5"/><circle cx="700" cy="1450" r="6"/>
+<circle cx="120" cy="1350" r="5"/><circle cx="960" cy="1250" r="5"/>
+</g>
+</svg>
