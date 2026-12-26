@@ -1392,4 +1392,18 @@ document.body.appendChild(b);
 body{padding-bottom:130px!important}
 #alaAdBtn{position:static!important;display:block!important;width:calc(100% - 32px)!important;margin:16px!important}
 #langBtn{bottom:96px!important;z-index:51!important}
-</style>
+</style><script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('Xem quảng cáo')){
+b.style.setProperty('position','static','important');
+b.style.setProperty('display','block','important');
+b.style.setProperty('width','calc(100% - 32px)','important');
+b.style.setProperty('margin','16px','important');
+}
+if(b.textContent.trim()==='EN'){
+b.style.setProperty('bottom','110px','important');
+}
+});
+},500);
+</script>
