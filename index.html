@@ -2300,4 +2300,19 @@ e.style.zIndex='999';
 });
 },1000);
 })();
+</script><script>
+/* ALA GO DICH HET - MOI THU CUON THEO TRANG */
+setInterval(function(){
+document.querySelectorAll('body *').forEach(function(e){
+var s=getComputedStyle(e);
+if(s.position==='fixed'||s.position==='sticky'){
+e.style.setProperty('position','relative','important');
+e.style.setProperty('top','auto','important');
+e.style.setProperty('bottom','auto','important');
+e.style.setProperty('left','auto','important');
+e.style.setProperty('right','auto','important');
+e.style.setProperty('z-index','1','important');
+}
+});
+},500);
 </script>
