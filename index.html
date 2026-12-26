@@ -1358,4 +1358,34 @@ if(old)old.remove();
 var b=document.getElementById('alaLangBtn2');
 if(b){b.style.setProperty('width','58px','important');b.style.setProperty('max-width','58px','important');}
 },300);
-</script
+</script<script>
+(function(){
+if(document.getElementById('alaAdBtn'))return;
+var b=document.createElement('button');
+b.id='alaAdBtn';
+b.textContent='🎬 Xem quảng cáo +0.5 ALA';
+b.style.cssText='position:fixed;right:12px;bottom:76px;z-index:99999;padding:12px 14px;border:0;border-radius:999px;background:#6d28d9;color:#fff;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.35)';
+b.onclick=async function(){
+try{
+b.disabled=true;b.textContent='Đang tải quảng cáo...';
+var ready=await Pi.Ads.isAdReady('rewarded');
+if(!ready.ready){
+var req=await Pi.Ads.requestAd('rewarded');
+if(req.result!=='AD_LOADED')throw new Error(req.result);
+}
+var res=await Pi.Ads.showAd('rewarded');
+if(res.result==='AD_REWARDED'){
+var bal=parseFloat(localStorage.getItem('alaBalance')||'0')+0.5;
+localStorage.setItem('alaBalance',bal.toFixed(2));
+alert('Đã cộng 0.5 ALA. Số dư: '+bal.toFixed(2)+' ALA');
+}else{
+alert('Chưa xem hết quảng cáo nên chưa có thưởng.');
+}
+}catch(e){
+alert('Quảng cáo chưa sẵn sàng, thử lại sau.');
+}
+b.disabled=false;b.textContent='🎬 Xem quảng cáo +0.5 ALA';
+};
+document.body.appendChild(b);
+})();
+</script>
