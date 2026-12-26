@@ -2933,4 +2933,104 @@ if(rows.length>0)rows[0].textContent=new Date().toLocaleTimeString('vi-VN');
 },1000);
 },600);
 });
-</script>
+</script> <script>
+/* ALA CHAY LAI TOAN BO SO LIEU */
+(function(){
+/* thanh tron khi vuot: bat ca cham vuot */
+var head=null,nav=null,lastTouch=0;
+function findBars(){
+var bestN=9999,bestH=9999;
+document.querySelectorAll('div,nav,footer,header').forEach(function(e){
+var t=e.textContent||'';
+if(t.includes('Trang chủ')&&t.includes('Tùy chọn')&&t.length<bestN){
+bestN=t.length;nav=e;}
+if(t.includes('ALA')&&(t.includes('Allsila')||t.includes('Kag'))&&
+!t.includes('Trang chủ')&&t.length<bestH&&t.length>10){
+bestH=t.length;head=e;}
+});
+if(head)head.classList.add('alaBar','alaBarTop');
+if(nav)nav.classList.add('alaBar','alaBarBot');
+}
+findBars();
+function hideBars(h){
+if(head)head.classList.toggle('alaHideTop',h);
+if(nav)nav.classList.toggle('alaHideBot',h);
+}
+document.addEventListener('touchstart',function(e){
+lastTouch=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchmove',function(e){
+var y=e.touches[0].clientY;
+if(lastTouch-y>25)hideBars(true);
+else if(y-lastTouch>25)hideBars(false);
+lastTouch=y;
+},{passive:true});
+/* so lieu khai thac chay tung giay */
+function pad(n){return String(n).padStart(2,'0');}
+function clock(s){return pad(Math.floor(s/3600))+':'+
+pad(Math.floor(s%3600/60))+':'+pad(s%60);}
+function tick(){
+var start=+localStorage.getItem('alaMineStart')||0;
+var mining=start&&Date.now()-start<24*3600*1000;
+var elapsed=mining?Math.floor((Date.now()-start)/1000):0;
+var left=mining?24*3600-elapsed:0;
+var rate=0.0001; /* ALA/giay */
+var mined=elapsed*rate;
+document.querySelectorAll('div,span,p').forEach(function(e){
+if(e.children.length)return;
+var t=e.textContent.trim();
+if(/^\d{2}:\d{2}:\d{2}$/.test(t))e.textContent=clock(left);
+});
+var box=document.getElementById('alaMineDetail');
+if(box){
+var vals=box.querySelectorAll('.alaMineRow span:last-child');
+var data=[new Date().toLocaleTimeString('vi-VN'),
+mining?'Đang khai thác':'Chưa bắt đầu',
+rate.toFixed(4)+' ALA/giây',
+mined.toFixed(4)+' ALA',
+clock(elapsed),clock(left),
+start?new Date(start).toLocaleString('vi-VN'):'-',
+start?new Date(start+24*3600*1000).toLocaleString('vi-VN'):'-'];
+vals.forEach(function(v,i){if(data[i]!==undefined)v.textContent=data[i];});
+}
+if(typeof alaShowBal==='function')alaShowBal();
+}
+tick();
+setInterval(tick,1000);
+/* gia + danh muc + lich su + don hang cap nhat dinh ky */
+function refreshAll(){
+if(typeof alaLoadPrices==='function')alaLoadPrices();
+if(typeof alaRenderHold==='function')alaRenderHold();
+if(typeof alaRenderHistory==='function')alaRenderHistory();
+if(typeof alaRenderOrders==='function')alaRenderOrders();
+if(typeof alaCartBtnUpdate==='function')alaCartBtnUpdate();
+}
+refreshAll();
+setInterval(refreshAll,30000);
+/* nut them vao gio cho hang moi dang */
+setInterval(function(){
+document.querySelectorAll('#alaProducts .alaCard').forEach(function(card){
+if(card.dataset.done)return;card.dataset.done=1;
+var name=card.querySelector('b').textContent;
+var add=document.createElement('button');
+add.className='alaBtn';add.textContent='➕ Thêm vào giỏ';
+add.onclick=function(){
+var p=alaListings().find(function(x){return x.name===name;});
+if(!p||!p.priceALA)return alert('Hàng này không bán bằng ALA');
+var cart=alaCart();
+var ex=cart.find(function(x){return x.name===name;});
+if(ex)ex.qty++;else cart.push({name:name,priceALA:p.priceALA,qty:1});
+alaSave('alaCart',cart);alaCartBtnUpdate();
+alert('Đã thêm '+name+' vào giỏ');
+};
+var del=document.createElement('button');
+del.className='alaBtn alaBtn2';del.textContent='🗑 Gỡ khỏi kệ';
+del.onclick=function(){
+if(!confirm('Gỡ '+name+' khỏi kệ?'))return;
+alaSave('alaListings',alaListings().filter(function(x){return x.name!==name;}));
+alaRenderShop();
+};
+card.appendChild(add);card.appendChild(del);
+});
+},2000);
+})();
+</script>p
