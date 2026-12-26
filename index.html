@@ -2077,4 +2077,85 @@ document.getElementById('alaCoinDetail').innerHTML=
 }).catch(function(){});
 }
 alaRenderShop();alaRenderCoins();alaFillSwap();alaRenderHistory();
+</script><style>
+body{background:
+radial-gradient(circle at 12% 18%,rgba(245,197,66,.35) 0 26px,transparent 27px),
+radial-gradient(circle at 88% 30%,rgba(245,197,66,.28) 0 34px,transparent 35px),
+radial-gradient(circle at 78% 72%,rgba(245,197,66,.22) 0 22px,transparent 23px),
+radial-gradient(circle at 8% 82%,rgba(245,197,66,.25) 0 30px,transparent 31px),
+linear-gradient(160deg,#2a065e,#1a0533 45%,#3b0a7a 75%,#12042b) !important;
+background-attachment:fixed !important;color:#fff}
+#alaApp{background:transparent !important;border:0 !important;margin:0 !important;padding:10px !important}
+#alaApp>h2,#alaApp>div:nth-of-type(1),#alaTopBal,#alaMine,#alaTabs{display:none !important}
+.alaPage{display:none !important}
+.alaPage.alaShow{display:block !important}
+#alaMineDetail{margin:14px;padding:16px;border:1px solid rgba(245,197,66,.6);
+border-radius:18px;background:rgba(45,10,94,.72);color:#fff}
+#alaMineDetail b{color:#f5c542}
+.alaMineRow{display:flex;justify-content:space-between;padding:9px 0;
+border-bottom:1px solid rgba(255,255,255,.12)}
+</style>
+<script>
+/* ALA GOP GIAO DIEN - KHONG LAP MUC */
+(function(){
+var app=document.getElementById('alaApp');
+if(app&&app.parentNode)app.parentNode.insertBefore(app,app.parentNode.lastChild);
+function alaShowPage(ids){
+document.querySelectorAll('.alaPage').forEach(function(p){
+p.classList.remove('alaShow');});
+ids.forEach(function(id){
+var p=document.getElementById(id);
+if(p)p.classList.add('alaShow');});
+}
+function alaNav(text){
+if(text.includes('Mua sắm'))alaShowPage(['alaShop']);
+else if(text.includes('Ví'))alaShowPage(['alaWallet','alaPi']);
+else if(text.includes('Mainnet'))alaShowPage(['alaCrypto']);
+else alaShowPage([]);
+}
+document.addEventListener('click',function(e){
+var t=e.target.textContent||'';
+if(t.includes('Trang chủ')||t.includes('Mua sắm')||
+t.includes('Mainnet')||t.trim()==='Ví'||t.includes('👛 Ví'))
+setTimeout(function(){alaNav(t);},100);
+},true);
+alaShowPage([]);
+/* CHI TIET KHAI THAC KIEU PI */
+setInterval(function(){
+var rateEl=null;
+document.querySelectorAll('div,span,p').forEach(function(e){
+if(e.children.length===0&&e.textContent.includes('ALA/giờ'))rateEl=e;});
+if(!rateEl)return;
+var m=rateEl.textContent.match(/([\d.]+)\s*ALA\/giờ/);
+var rate=m?parseFloat(m[1]):0;
+var bonus=(rateEl.textContent.match(/Thưởng thêm\s*([\d.]+)%/)||[])[1]||0;
+var balM=document.body.innerText.match(/([\d]+\.[\d]+)\s*ALA/);
+var bal=balM?balM[1]:'0';
+var start=+localStorage.getItem('alaMineStart')||0;
+if(!start){start=Date.now();localStorage.setItem('alaMineStart',start);}
+var elapsed=Math.floor((Date.now()-start)/1000);
+var total=24*3600,left=Math.max(0,total-elapsed);
+function hh(s){
+return String(Math.floor(s/3600)).padStart(2,'0')+':'+
+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+
+String(s%60).padStart(2,'0');}
+var mined=(rate*elapsed/3600).toFixed(4);
+var box=document.getElementById('alaMineDetail');
+if(!box){
+box=document.createElement('div');box.id='alaMineDetail';
+rateEl.parentNode.insertBefore(box,rateEl.nextSibling);
+}
+box.innerHTML='<b>⛏ Chi tiết khai thác</b>'+
+'<div class="alaMineRow"><span>Tốc độ cơ bản</span><span>'+rate+' ALA/giờ</span></div>'+
+'<div class="alaMineRow"><span>Thưởng thêm</span><span>'+bonus+'%</span></div>'+
+'<div class="alaMineRow"><span>Tốc độ thực tế</span><span>'+
+(rate*(1+bonus/100)).toFixed(4)+' ALA/giờ</span></div>'+
+'<div class="alaMineRow"><span>Đã đào phiên này</span><span>'+mined+' ALA</span></div>'+
+'<div class="alaMineRow"><span>Thời gian đã đào</span><span>'+hh(elapsed)+'</span></div>'+
+'<div class="alaMineRow"><span>Phiên còn lại</span><span>'+hh(left)+'</span></div>'+
+'<div class="alaMineRow"><span>Tổng số dư</span><span>'+bal+' ALA</span></div>'+
+'<div class="alaMineRow"><span>Dự kiến 24 giờ</span><span>'+
+(rate*24*(1+bonus/100)).toFixed(4)+' ALA</span></div>';
+},1000);
+})();
 </script>
