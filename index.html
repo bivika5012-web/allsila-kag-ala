@@ -2158,4 +2158,71 @@ box.innerHTML='<b>⛏ Chi tiết khai thác</b>'+
 (rate*24*(1+bonus/100)).toFixed(4)+' ALA</span></div>';
 },1000);
 })();
+</script><style>
+html,body{background:
+radial-gradient(circle at 12% 16%,rgba(245,197,66,.45) 0 26px,transparent 27px),
+radial-gradient(circle at 88% 28%,rgba(245,197,66,.38) 0 36px,transparent 37px),
+radial-gradient(circle at 80% 74%,rgba(245,197,66,.30) 0 24px,transparent 25px),
+radial-gradient(circle at 6% 84%,rgba(245,197,66,.34) 0 32px,transparent 33px),
+linear-gradient(160deg,#3b0a7a,#1a0533 45%,#4a0e96 78%,#12042b) !important;
+background-attachment:fixed !important}
+body div,body section,body main,body header,body footer{
+background-color:transparent !important}
+#alaMineDetail{margin:14px;padding:16px;border:1px solid #f5c542;
+border-radius:18px;background:rgba(45,10,94,.78) !important;color:#fff}
+#alaMineDetail b{color:#f5c542}
+.alaMineRow{display:flex;justify-content:space-between;padding:9px 0;
+border-bottom:1px solid rgba(255,255,255,.14)}
+</style>
+<script>
+/* ALA EP NEN + DONG HO THUC */
+setInterval(function(){
+var rateEl=null,best=9999;
+document.querySelectorAll('div,span,p').forEach(function(e){
+if(e.textContent.includes('ALA/giờ')&&e.textContent.length<best){
+best=e.textContent.length;rateEl=e;}});
+if(!rateEl)return;
+var m=rateEl.textContent.match(/([\d.]+)\s*ALA\/giờ/);
+var rate=m?parseFloat(m[1]):0;
+var bonus=parseFloat((rateEl.textContent.match(/Thưởng thêm\s*([\d.]+)%/)||[])[1]||0);
+var balM=document.body.innerText.match(/([\d]+\.[\d]+)\s*ALA/);
+var bal=balM?balM[1]:'0';
+var start=+localStorage.getItem('alaMineStart')||0;
+if(!start||Date.now()-start>24*3600*1000){
+start=Date.now();localStorage.setItem('alaMineStart',start);}
+var elapsed=Math.floor((Date.now()-start)/1000);
+var left=Math.max(0,24*3600-elapsed);
+function hh(s){return String(Math.floor(s/3600)).padStart(2,'0')+':'+
+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+
+String(s%60).padStart(2,'0');}
+var mined=(rate*(1+bonus/100)*elapsed/3600).toFixed(4);
+/* gan dong ho vao dung o --:--:-- va o 0.0000 ALA */
+document.querySelectorAll('div,span,p').forEach(function(e){
+if(e.children.length===0&&e.textContent.trim().includes('--:--'))
+e.textContent=hh(left);
+if(e.children.length===0&&/^0\.0000\s*ALA$/.test(e.textContent.trim()))
+e.textContent=mined+' ALA';
+});
+var box=document.getElementById('alaMineDetail');
+if(!box){
+box=document.createElement('div');box.id='alaMineDetail';
+var anchor=rateEl;
+while(anchor.parentNode&&anchor.parentNode!==document.body&&
+anchor.parentNode.children.length<3)anchor=anchor.parentNode;
+anchor.parentNode.insertBefore(box,anchor.nextSibling);
+}
+box.innerHTML='<b>⛏ Chi tiết khai thác</b>'+
+'<div class="alaMineRow"><span>Giờ hiện tại</span><span>'+
+new Date().toLocaleTimeString('vi-VN')+'</span></div>'+
+'<div class="alaMineRow"><span>Tốc độ cơ bản</span><span>'+rate+' ALA/giờ</span></div>'+
+'<div class="alaMineRow"><span>Thưởng thêm</span><span>'+bonus+'%</span></div>'+
+'<div class="alaMineRow"><span>Tốc độ thực tế</span><span>'+
+(rate*(1+bonus/100)).toFixed(4)+' ALA/giờ</span></div>'+
+'<div class="alaMineRow"><span>Đã đào phiên này</span><span>'+mined+' ALA</span></div>'+
+'<div class="alaMineRow"><span>Thời gian đã đào</span><span>'+hh(elapsed)+'</span></div>'+
+'<div class="alaMineRow"><span>Phiên còn lại</span><span>'+hh(left)+'</span></div>'+
+'<div class="alaMineRow"><span>Tổng số dư</span><span>'+bal+' ALA</span></div>'+
+'<div class="alaMineRow"><span>Dự kiến 24 giờ</span><span>'+
+(rate*24*(1+bonus/100)).toFixed(4)+' ALA</span></div>';
+},1000);
 </script>
